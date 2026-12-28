@@ -60,12 +60,12 @@ export default function DeleteProductButton({
     <>
       <button
         onClick={() => setConfirming(true)}
-        className="text-xs font-medium text-red-600 hover:underline"
+        className="text-xs font-medium text-red-400 hover:underline"
         title={`Delete ${name}`}
       >
         Delete
       </button>
-      {error && <span className="ml-2 text-xs text-red-500">{error}</span>}
+      {error && <span className="ml-2 text-xs text-red-400">{error}</span>}
     </>
   );
 }

@@ -44,7 +44,18 @@ export async function POST(request: Request) {
   if (!order || order.user !== user.id) {
     return NextResponse.json({ error: "Order not found." }, { status: 404 });
   }
-  if (order.razorpayOrderId && order.razorpayOrderId !== razorpay_order_id) {
+  // Only an unpaid Razorpay order, and only with the exact Razorpay order we
+  // created for it — otherwise a valid signature from one (cheap) payment could
+  // be replayed to mark any other order (e.g. Cash on Delivery) as paid.
+  if (order.status === "paid" && order.razorpayOrderId === razorpay_order_id) {
+    return NextResponse.json({ order }); // idempotent retry of a completed payment
+  }
+  if (
+    order.paymentMethod !== "razorpay" ||
+    order.status !== "pending" ||
+    !order.razorpayOrderId ||
+    order.razorpayOrderId !== razorpay_order_id
+  ) {
     return NextResponse.json(
       { error: "Payment does not match this order." },
       { status: 400 }
@@ -67,5 +78,11 @@ export async function POST(request: Request) {
   }
 
   const paid = await markOrderPaid(orderId, razorpay_payment_id);
+  if (!paid) {
+    return NextResponse.json(
+      { error: "This payment could not be applied to the order." },
+      { status: 409 }
+    );
+  }
   return NextResponse.json({ order: paid });
 }

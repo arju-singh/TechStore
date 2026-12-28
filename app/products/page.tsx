@@ -197,13 +197,13 @@ export default async function ProductsPage({
               href={buildHref({ ...base, bulk: !bulk })}
               className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm transition ${
                 bulk
-                  ? "font-bold text-blue-700"
+                  ? "font-bold text-blue-300"
                   : "text-amz-link hover:text-amz-linkH hover:underline"
               }`}
             >
               <span
                 className={`flex h-4 w-4 items-center justify-center rounded border ${
-                  bulk ? "border-blue-600 bg-blue-600 text-white" : "border-white/15"
+                  bulk ? "border-blue-400 bg-blue-600 text-white" : "border-white/15"
                 }`}
               >
                 {bulk && (

@@ -69,10 +69,10 @@ export default function VendorSettingsForm({ vendor }: { vendor: Vendor }) {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">{error}</div>
       )}
       {msg && (
-        <div className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{msg}</div>
+        <div className="rounded-lg bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">{msg}</div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -128,7 +128,7 @@ export default function VendorSettingsForm({ vendor }: { vendor: Vendor }) {
       <button
         type="submit"
         disabled={saving}
-        className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+        className="rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-60"
       >
         {saving ? "Saving…" : "Save changes"}
       </button>
@@ -137,7 +137,7 @@ export default function VendorSettingsForm({ vendor }: { vendor: Vendor }) {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100";
+  "w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (

@@ -32,7 +32,7 @@ export default async function VendorLayout({
       <div className="flex flex-col gap-8 lg:flex-row">
         <aside className="lg:w-56 lg:shrink-0">
           <div className="mb-4 flex items-center gap-2">
-            <span className="rounded-md bg-brand-600 px-2 py-1 text-xs font-bold uppercase tracking-wide text-white">
+            <span className="rounded-md bg-brand-400 px-2 py-1 text-xs font-bold uppercase tracking-wide text-black">
               Seller
             </span>
             <span className="truncate text-sm text-white/50">{vendor.name}</span>
@@ -40,7 +40,7 @@ export default async function VendorLayout({
           <VendorNav />
           <Link
             href="/"
-            className="mt-4 block text-sm font-medium text-brand-600 hover:underline"
+            className="mt-4 block text-sm font-medium text-brand-400 hover:underline"
           >
             ← Back to store
           </Link>

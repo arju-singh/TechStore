@@ -32,8 +32,8 @@ export default function CartView() {
   if (items.length === 0) {
     return (
       <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-20 text-center sm:px-6">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-50">
-          <svg viewBox="0 0 24 24" fill="none" className="h-9 w-9 text-brand-600" stroke="currentColor" strokeWidth={1.6}>
+        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-400/10">
+          <svg viewBox="0 0 24 24" fill="none" className="h-9 w-9 text-brand-400" stroke="currentColor" strokeWidth={1.6}>
             <path d="M3 3h2l.4 2M7 13h10l3-8H6.4M7 13 5.4 5M7 13l-2 4h12" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="9" cy="20" r="1.4" />
             <circle cx="17" cy="20" r="1.4" />
@@ -46,7 +46,7 @@ export default function CartView() {
         </p>
         <Link
           href="/products"
-          className="mt-6 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+          className="mt-6 rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300"
         >
           Start shopping
         </Link>
@@ -65,14 +65,14 @@ export default function CartView() {
         </h1>
         <button
           onClick={clear}
-          className="text-sm font-medium text-white/50 hover:text-red-500"
+          className="text-sm font-medium text-white/50 hover:text-red-400"
         >
           Clear cart
         </button>
       </div>
 
       {isWholesaler && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm text-blue-800">
+        <div className="mb-5 flex items-center gap-2 rounded-lg border border-blue-400/30 bg-blue-400/10 px-4 py-2.5 text-sm text-blue-300">
           <span className="rounded bg-blue-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
             WHOLESALE
           </span>
@@ -106,12 +106,12 @@ export default function CartView() {
                 <div className="flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-xs font-medium uppercase tracking-wide text-brand-600">
+                      <span className="text-xs font-medium uppercase tracking-wide text-brand-400">
                         {item.brand}
                       </span>
                       <Link
                         href={`/product/${item.slug}`}
-                        className="block text-sm font-semibold text-white/80 hover:text-brand-700"
+                        className="block text-sm font-semibold text-white/80 hover:text-brand-300"
                       >
                         {item.name}
                       </Link>
@@ -119,7 +119,7 @@ export default function CartView() {
                     <button
                       onClick={() => removeItem(item.slug)}
                       aria-label={`Remove ${item.name}`}
-                      className="text-white/40 hover:text-red-500"
+                      className="text-white/40 hover:text-red-400"
                     >
                       <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth={1.8}>
                         <path d="M4 7h16M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2m2 0v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7" strokeLinecap="round" strokeLinejoin="round" />
@@ -155,7 +155,7 @@ export default function CartView() {
                       <div className="text-xs text-white/40">
                         {item.unitSavings > 0 ? (
                           <>
-                            <span className="text-emerald-600">{formatINR(item.unitPrice)}</span>{" "}
+                            <span className="text-emerald-300">{formatINR(item.unitPrice)}</span>{" "}
                             <span className="line-through">{formatINR(item.price)}</span> each
                           </>
                         ) : (
@@ -166,7 +166,7 @@ export default function CartView() {
                   </div>
 
                   {item.moqError && (
-                    <p className="mt-2 rounded-md bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-700">
+                    <p className="mt-2 rounded-md bg-amber-400/10 px-2.5 py-1.5 text-xs font-medium text-amber-300">
                       {item.moqError}
                     </p>
                   )}
@@ -186,20 +186,20 @@ export default function CartView() {
                 <Row
                   label="Discount"
                   value={`− ${formatINR(totals.savings)}`}
-                  valueClass="text-green-600"
+                  valueClass="text-green-300"
                 />
               )}
               {totals.couponDiscount > 0 && (
                 <Row
                   label={`Coupon (${couponCode})`}
                   value={`− ${formatINR(totals.couponDiscount)}`}
-                  valueClass="text-green-600"
+                  valueClass="text-green-300"
                 />
               )}
               <Row
                 label="Delivery"
                 value={totals.deliveryFee === 0 ? "FREE" : formatINR(totals.deliveryFee)}
-                valueClass={totals.deliveryFee === 0 ? "text-green-600" : ""}
+                valueClass={totals.deliveryFee === 0 ? "text-green-300" : ""}
               />
             </dl>
 
@@ -219,7 +219,7 @@ export default function CartView() {
               </span>
             </div>
             {totals.savings > 0 && (
-              <p className="mt-1 text-right text-xs font-medium text-green-600">
+              <p className="mt-1 text-right text-xs font-medium text-green-300">
                 You save {formatINR(totals.savings)}
               </p>
             )}
@@ -232,21 +232,21 @@ export default function CartView() {
                 >
                   Proceed to checkout
                 </button>
-                <p className="mt-2 text-center text-xs font-medium text-amber-700">
+                <p className="mt-2 text-center text-xs font-medium text-amber-300">
                   Adjust the highlighted quantities to meet wholesale minimums.
                 </p>
               </>
             ) : (
               <Link
                 href="/checkout"
-                className="mt-5 block w-full rounded-lg bg-brand-600 px-6 py-3 text-center text-sm font-semibold text-white hover:bg-brand-700"
+                className="mt-5 block w-full rounded-lg bg-brand-400 px-6 py-3 text-center text-sm font-semibold text-black hover:bg-brand-300"
               >
                 Proceed to checkout
               </Link>
             )}
             <Link
               href="/products"
-              className="mt-2 block text-center text-sm font-medium text-brand-600 hover:underline"
+              className="mt-2 block text-center text-sm font-medium text-brand-400 hover:underline"
             >
               Continue shopping
             </Link>

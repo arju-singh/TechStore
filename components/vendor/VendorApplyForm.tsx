@@ -69,7 +69,7 @@ export default function VendorApplyForm({
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">{error}</div>
       )}
 
       <Field label="Store name" required>
@@ -125,7 +125,7 @@ export default function VendorApplyForm({
       <button
         type="submit"
         disabled={saving}
-        className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+        className="rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-60"
       >
         {saving ? "Submitting…" : "Submit application"}
       </button>
@@ -134,7 +134,7 @@ export default function VendorApplyForm({
 }
 
 const inputClass =
-  "w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100";
+  "w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20";
 
 function Field({
   label,
@@ -149,7 +149,7 @@ function Field({
     <label className="block">
       <span className="mb-1 block text-sm font-medium text-white/70">
         {label}
-        {required && <span className="text-red-500"> *</span>}
+        {required && <span className="text-red-400"> *</span>}
       </span>
       {children}
     </label>

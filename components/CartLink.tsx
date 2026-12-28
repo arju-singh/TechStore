@@ -10,21 +10,20 @@ export default function CartLink() {
   return (
     <Link
       href="/cart"
-      className="relative flex items-end gap-1 rounded border border-transparent px-2 py-1.5 text-white hover:border-white"
+      aria-label={`Cart${ready && count > 0 ? `, ${count} items` : ""}`}
+      className="relative flex h-10 items-center gap-2 rounded-full border border-white/10 px-3.5 text-sm font-medium text-white transition hover:border-white/25 hover:bg-white/5"
     >
-      <span className="relative">
-        <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7" stroke="currentColor" strokeWidth={1.6}>
-          <path d="M3 3h2l.4 2M7 13h10l3-8H6.4M7 13 5.4 5M7 13l-2 4h12" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="9" cy="20" r="1.4" />
-          <circle cx="17" cy="20" r="1.4" />
-        </svg>
-        {ready && count > 0 && (
-          <span className="absolute -right-1.5 -top-1 flex h-5 min-w-5 items-center justify-center px-1 text-sm font-bold text-amz-orange">
-            {count > 99 ? "99+" : count}
-          </span>
-        )}
-      </span>
-      <span className="hidden pb-0.5 text-sm font-bold sm:inline">Cart</span>
+      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth={1.6}>
+        <path d="M3 4h2l2.200 10.500h10.600L20 7H6.300" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="9" cy="19" r="1.300" />
+        <circle cx="17" cy="19" r="1.300" />
+      </svg>
+      <span className="hidden sm:inline">Cart</span>
+      {ready && count > 0 && (
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-400 px-1.5 text-[11px] font-bold text-black">
+          {count > 99 ? "99+" : count}
+        </span>
+      )}
     </Link>
   );
 }

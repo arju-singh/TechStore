@@ -5,6 +5,9 @@ import { useRef } from "react";
 import type { Product } from "@/lib/types";
 import ProductCard from "./ProductCard";
 
+const arrowCls =
+  "flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/70 transition hover:border-white/30 hover:text-white";
+
 export default function ProductCarousel({
   title,
   href,
@@ -25,56 +28,37 @@ export default function ProductCarousel({
   if (products.length === 0) return null;
 
   return (
-    <section className="rounded-lg bg-white p-5 shadow-soft">
-      <div className="mb-3 flex items-end justify-between">
-        <h2 className="text-xl font-bold text-ink">{title}</h2>
-        {href && (
-          <Link
-            href={href}
-            className="text-sm font-medium text-amz-link hover:text-amz-linkH hover:underline"
-          >
-            See all
-          </Link>
-        )}
+    <section>
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <h2 className="section-title">{title}</h2>
+        <div className="flex items-center gap-2">
+          {href && (
+            <Link href={href} className="mr-2 text-sm font-medium text-white/50 transition hover:text-white">
+              See all →
+            </Link>
+          )}
+          <button type="button" onClick={() => scrollBy(-1)} aria-label="Scroll left" className={`hidden sm:flex ${arrowCls}`}>
+            <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth={2}>
+              <path d="m15 6-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button type="button" onClick={() => scrollBy(1)} aria-label="Scroll right" className={`hidden sm:flex ${arrowCls}`}>
+            <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth={2}>
+              <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      {/* overflow-x-clip contains the horizontal-scroll rail so it can't leak its
-          content width to the page (which caused a right-side gap / horizontal
-          scroll on wide viewports). The nav buttons sit flush at the edges so the
-          clip doesn't cut them. */}
-      <div className="relative overflow-x-clip">
-        <button
-          type="button"
-          onClick={() => scrollBy(-1)}
-          aria-label="Scroll left"
-          className="absolute left-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amz-border bg-white shadow-amz hover:bg-amz-bg sm:flex"
-        >
-          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth={2}>
-            <path d="m15 6-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-
-        <div
-          ref={railRef}
-          className="no-scrollbar flex gap-3 overflow-x-auto scroll-smooth"
-        >
+      {/* overflow-x-clip stops the scroll rail leaking its width to the page. */}
+      <div className="overflow-x-clip">
+        <div ref={railRef} className="no-scrollbar flex snap-x gap-3 overflow-x-auto scroll-smooth">
           {products.map((p) => (
-            <div key={p.slug} className="w-40 shrink-0 sm:w-48">
+            <div key={p.slug} className="flex w-44 shrink-0 snap-start sm:w-56">
               <ProductCard product={p} />
             </div>
           ))}
         </div>
-
-        <button
-          type="button"
-          onClick={() => scrollBy(1)}
-          aria-label="Scroll right"
-          className="absolute right-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amz-border bg-white shadow-amz hover:bg-amz-bg sm:flex"
-        >
-          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth={2}>
-            <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
       </div>
     </section>
   );

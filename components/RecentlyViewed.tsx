@@ -49,7 +49,7 @@ export default function RecentlyViewed({
   return (
     <section aria-label={title}>
       <div className="mb-5 flex items-end justify-between">
-        <h2 className="text-2xl font-semibold tracking-tight text-white">{title}</h2>
+        <h2 className="section-title">{title}</h2>
         <button
           type="button"
           onClick={() => {

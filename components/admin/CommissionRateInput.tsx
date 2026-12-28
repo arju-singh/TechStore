@@ -56,7 +56,7 @@ export default function CommissionRateInput({
           min={0}
           max={100}
           step="any"
-          className="w-28 rounded-lg border border-white/10 bg-white/5 px-3 py-2 pr-7 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100"
+          className="w-28 rounded-lg border border-white/10 bg-white/5 px-3 py-2 pr-7 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20"
         />
         <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-white/40">
           %
@@ -65,7 +65,7 @@ export default function CommissionRateInput({
       <button
         onClick={save}
         disabled={busy}
-        className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+        className="rounded-lg bg-brand-400 px-3 py-2 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-60"
       >
         {busy ? "Saving…" : "Save"}
       </button>

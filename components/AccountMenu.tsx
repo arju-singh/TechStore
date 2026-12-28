@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/authClient";
 
+const itemCls =
+  "block w-full px-4 py-2.5 text-left text-sm text-white/70 transition hover:bg-white/5 hover:text-white";
+
 export default function AccountMenu() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
@@ -15,22 +18,29 @@ export default function AccountMenu() {
     function onClick(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
     document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   if (loading) {
-    return <div className="h-9 w-20 animate-pulse rounded bg-white/[0.02]/10" />;
+    return <div className="h-9 w-24 animate-pulse rounded-full bg-white/5" />;
   }
 
   if (!user) {
     return (
       <Link
         href="/login"
-        className="rounded border border-transparent px-2 py-1.5 leading-tight text-white hover:border-white"
+        className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/80 transition hover:bg-white/5 hover:text-white"
       >
-        <span className="block text-xs text-white/80">Hello, sign in</span>
-        <span className="block text-sm font-bold">Account &amp; Lists</span>
+        <UserIcon />
+        <span className="hidden sm:inline">Sign in</span>
       </Link>
     );
   }
@@ -41,72 +51,58 @@ export default function AccountMenu() {
     await logout();
     setOpen(false);
     router.push("/");
+    router.refresh();
   }
 
   return (
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded border border-transparent px-2 py-1.5 leading-tight text-white hover:border-white"
+        className="flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-medium text-white/80 transition hover:bg-white/5 hover:text-white"
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <span className="hidden text-left sm:block">
-          <span className="block text-xs text-white/80">
-            Hello, {user.name.split(" ")[0]}
-          </span>
-          <span className="block text-sm font-bold">Account &amp; Lists</span>
-        </span>
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amz-orange text-xs font-bold text-ink sm:hidden">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-400 text-xs font-bold text-black">
           {initial}
+        </span>
+        <span className="hidden max-w-[8rem] truncate sm:inline">
+          {user.name.split(" ")[0]}
         </span>
       </button>
 
       {open && (
-        <div
-          role="menu"
-          className="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] shadow-lg"
-        >
+        <div role="menu" className="surface absolute right-0 z-50 mt-2 w-60 overflow-hidden">
           <div className="border-b border-white/10 px-4 py-3">
-            <p className="truncate text-sm font-semibold text-white/80">
-              {user.name}
-            </p>
+            <p className="truncate text-sm font-semibold text-white">{user.name}</p>
             <p className="truncate text-xs text-white/50">{user.email}</p>
             {user.isWholesaler && (
-              <span className="mt-1.5 inline-block rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+              <span className="mt-2 inline-block rounded-full bg-brand-400/10 px-2 py-0.5 text-[11px] font-semibold text-brand-300">
                 Wholesale account
               </span>
             )}
           </div>
-          <Link
-            href="/account"
-            onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-white/70 hover:bg-white/5"
-            role="menuitem"
-          >
+          <Link href="/account" onClick={() => setOpen(false)} className={itemCls} role="menuitem">
             My account
           </Link>
-          <Link
-            href={user.isWholesaler ? "/wholesale" : "/become-a-wholesaler"}
-            onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-white/70 hover:bg-white/5"
-            role="menuitem"
-          >
-            {user.isWholesaler ? "Wholesale portal" : "Become a wholesaler"}
+          <Link href="/account/orders" onClick={() => setOpen(false)} className={itemCls} role="menuitem">
+            Orders
           </Link>
+          <Link href="/wishlist" onClick={() => setOpen(false)} className={itemCls} role="menuitem">
+            Wishlist
+          </Link>
+          {user.isWholesaler && (
+            <Link href="/wholesale" onClick={() => setOpen(false)} className={itemCls} role="menuitem">
+              Wholesale portal
+            </Link>
+          )}
           {user.role === "admin" && (
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-sm text-white/70 hover:bg-white/5"
-              role="menuitem"
-            >
+            <Link href="/admin" onClick={() => setOpen(false)} className={itemCls} role="menuitem">
               Admin panel
             </Link>
           )}
           <button
             onClick={handleLogout}
-            className="block w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
+            className="block w-full border-t border-white/10 px-4 py-2.5 text-left text-sm text-red-400 transition hover:bg-red-500/10"
             role="menuitem"
           >
             Sign out
@@ -114,5 +110,14 @@ export default function AccountMenu() {
         </div>
       )}
     </div>
+  );
+}
+
+function UserIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth={1.6}>
+      <circle cx="12" cy="8" r="3.6" />
+      <path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.300 1.600 7.500 5" strokeLinecap="round" />
+    </svg>
   );
 }

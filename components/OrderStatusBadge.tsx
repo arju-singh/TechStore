@@ -2,14 +2,14 @@ import type { OrderStatus } from "@/lib/orders";
 
 const STYLES: Record<OrderStatus, string> = {
   pending: "bg-white/10 text-white/70",
-  confirmed: "bg-blue-50 text-blue-700",
-  paid: "bg-indigo-50 text-indigo-700",
-  shipped: "bg-amber-50 text-amber-700",
-  delivered: "bg-green-50 text-green-700",
-  cancelled: "bg-red-50 text-red-700",
-  quote_requested: "bg-purple-50 text-purple-700",
+  confirmed: "bg-blue-400/10 text-blue-300",
+  paid: "bg-indigo-400/10 text-indigo-300",
+  shipped: "bg-amber-400/10 text-amber-300",
+  delivered: "bg-green-400/10 text-green-300",
+  cancelled: "bg-red-400/10 text-red-400",
+  quote_requested: "bg-purple-400/10 text-purple-300",
   quoted: "bg-fuchsia-50 text-fuchsia-700",
-  credit_invoiced: "bg-teal-50 text-teal-700",
+  credit_invoiced: "bg-teal-400/10 text-teal-300",
 };
 
 const LABELS: Record<OrderStatus, string> = {

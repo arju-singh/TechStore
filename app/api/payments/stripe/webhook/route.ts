@@ -26,7 +26,7 @@ async function markReceiptPaid(receipt: string | undefined) {
   if (!receipt) return;
   try {
     const order = await getOrderById(receipt);
-    if (order && order.status !== "paid") {
+    if (order && order.paymentMethod === "stripe" && order.status === "pending") {
       await updateOrderStatus(receipt, "paid");
     }
   } catch {

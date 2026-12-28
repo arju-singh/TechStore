@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllOrders } from "@/lib/orders";
@@ -14,6 +15,7 @@ function formatDate(iso: string): string {
 }
 
 export default async function AdminOrdersPage() {
+  await requireAdmin();
   const orders = await getAllOrders();
 
   return (

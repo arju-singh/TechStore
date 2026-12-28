@@ -56,11 +56,11 @@ export default function RfqResponder({
           placeholder="Note (optional)"
           className="w-40 rounded border border-white/10 px-2 py-1 text-xs"
         />
-        <button onClick={() => send("counter")} disabled={busy || !counterPrice} className="rounded bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50">
+        <button onClick={() => send("counter")} disabled={busy || !counterPrice} className="rounded bg-brand-400 px-2.5 py-1 text-xs font-semibold text-black disabled:opacity-50">
           Send counter
         </button>
         <button onClick={() => setMode("idle")} className="text-xs text-white/50">Cancel</button>
-        {error && <span className="text-xs text-red-500">{error}</span>}
+        {error && <span className="text-xs text-red-400">{error}</span>}
       </div>
     );
   }
@@ -72,13 +72,13 @@ export default function RfqResponder({
           Accept ₹{proposedPrice}
         </button>
       )}
-      <button onClick={() => setMode("counter")} disabled={busy} className="rounded border border-brand-300 px-2.5 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">
+      <button onClick={() => setMode("counter")} disabled={busy} className="rounded border border-brand-400/40 px-2.5 py-1 text-xs font-semibold text-brand-400 hover:bg-brand-400/10 disabled:opacity-50">
         Counter
       </button>
-      <button onClick={() => send("reject")} disabled={busy} className="rounded border border-white/10 px-2.5 py-1 text-xs font-medium text-white/70 hover:bg-red-50 hover:text-red-600 disabled:opacity-50">
+      <button onClick={() => send("reject")} disabled={busy} className="rounded border border-white/10 px-2.5 py-1 text-xs font-medium text-white/70 hover:bg-red-400/10 hover:text-red-400 disabled:opacity-50">
         Reject
       </button>
-      {error && <span className="text-xs text-red-500">{error}</span>}
+      {error && <span className="text-xs text-red-400">{error}</span>}
     </div>
   );
 }

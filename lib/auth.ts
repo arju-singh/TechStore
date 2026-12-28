@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 import {
@@ -98,9 +99,13 @@ export async function destroySession(): Promise<void> {
  * the email is configured in ADMIN_EMAILS. Single source of truth so login,
  * signup, and getCurrentUser all report the same role.
  */
-export function publicUserWithRole(user: StoredUser): PublicUser {
+export function publicUserWithRole(user: StoredUser, allowAdmin = true): PublicUser {
   const publicUser = toPublicUser(user);
-  if (isAdminEmail(publicUser.email)) publicUser.role = "admin";
+  // `allowAdmin` is false for a Firebase identity whose email is unverified:
+  // ADMIN_EMAILS elevation must never be claimable by merely registering the address.
+  if (isAdminEmail(publicUser.email)) {
+    publicUser.role = allowAdmin ? "admin" : "customer";
+  }
   return publicUser;
 }
 
@@ -111,8 +116,11 @@ export function publicUserWithRole(user: StoredUser): PublicUser {
  * false — the retail auth path keeps working without a DB. Used by getCurrentUser
  * and the login/me routes so client and server agree on wholesaler status.
  */
-export async function enrichPublicUser(user: StoredUser): Promise<PublicUser> {
-  const publicUser = publicUserWithRole(user);
+export async function enrichPublicUser(
+  user: StoredUser,
+  allowAdmin = true
+): Promise<PublicUser> {
+  const publicUser = publicUserWithRole(user, allowAdmin);
   if (hasDatabase) {
     try {
       const profile = await getWholesalerByUser(publicUser.id);
@@ -139,13 +147,17 @@ export async function getCurrentUser(): Promise<PublicUser | null> {
   if (firebaseAuthEnabled) {
     try {
       const auth = await adminAuth();
-      const decoded = await auth.verifySessionCookie(token);
+      // checkRevoked: a signed-out / disabled / password-reset account loses
+      // its session immediately instead of at cookie expiry.
+      const decoded = await auth.verifySessionCookie(token, true);
+      const emailVerified = decoded.email_verified === true;
       const user = await linkOrCreateFirebaseUser({
         uid: decoded.uid,
         email: decoded.email ?? "",
         name: (decoded.name as string | undefined) ?? decoded.email ?? "User",
+        emailVerified,
       });
-      return enrichPublicUser(user);
+      return enrichPublicUser(user, emailVerified);
     } catch {
       return null; // expired / revoked / invalid
     }
@@ -153,7 +165,7 @@ export async function getCurrentUser(): Promise<PublicUser | null> {
 
   // Legacy path: custom HS256 JWT signed with AUTH_SECRET.
   try {
-    const { payload } = await jwtVerify(token, getSecret());
+    const { payload } = await jwtVerify(token, getSecret(), { algorithms: ["HS256"] });
     const id = payload.sub;
     if (!id) return null;
     const user = await findUserById(id);
@@ -176,6 +188,15 @@ export async function createFirebaseSession(idToken: string): Promise<PublicUser
   const auth = await adminAuth();
   // Verify first so a bad/forged token fails before we mint anything.
   const decoded = await auth.verifyIdToken(idToken);
+  const emailVerified = decoded.email_verified === true;
+  // Resolve the app user BEFORE minting a cookie, so a refused link (unverified
+  // email claiming an existing account) never leaves a session behind.
+  const user = await linkOrCreateFirebaseUser({
+    uid: decoded.uid,
+    email: decoded.email ?? "",
+    name: (decoded.name as string | undefined) ?? decoded.email ?? "User",
+    emailVerified,
+  });
   const expiresIn = SESSION_COOKIE_DAYS * 24 * 60 * 60 * 1000; // ms
   const sessionCookie = await auth.createSessionCookie(idToken, { expiresIn });
   const store = await cookies();
@@ -186,12 +207,18 @@ export async function createFirebaseSession(idToken: string): Promise<PublicUser
     path: "/",
     maxAge: SESSION_COOKIE_DAYS * 24 * 60 * 60,
   });
-  const user = await linkOrCreateFirebaseUser({
-    uid: decoded.uid,
-    email: decoded.email ?? "",
-    name: (decoded.name as string | undefined) ?? decoded.email ?? "User",
-  });
-  return enrichPublicUser(user);
+  return enrichPublicUser(user, emailVerified);
+}
+
+/**
+ * Page-level admin guard. Every admin PAGE must call this itself: a layout check
+ * alone is not enough, because a client-navigation (RSC) request can render a
+ * page segment without re-running its layout. Responds 404 to non-admins.
+ */
+export async function requireAdmin(): Promise<PublicUser> {
+  const user = await getAdminUser();
+  if (!user) notFound();
+  return user;
 }
 
 /** Return the current user only if they are an admin, else null. */

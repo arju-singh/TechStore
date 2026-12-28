@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllOrders } from "@/lib/orders";
@@ -11,6 +12,7 @@ export default async function AdminWholesaleOrdersPage({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
+  await requireAdmin();
   const { status } = await searchParams;
   const [all, wholesalers] = await Promise.all([getAllOrders(), getAllWholesalers()]);
   const nameByUser = new Map(wholesalers.map((w) => [w.userId, w.businessName]));
@@ -37,7 +39,7 @@ export default async function AdminWholesaleOrdersPage({
       </div>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <Split label="Wholesale revenue" value={formatINR(wholesaleRevenue)} tone="text-blue-700" />
+        <Split label="Wholesale revenue" value={formatINR(wholesaleRevenue)} tone="text-blue-300" />
         <Split label="Retail revenue" value={formatINR(retailRevenue)} tone="text-white/80" />
         <Split
           label="Wholesale share"
@@ -46,7 +48,7 @@ export default async function AdminWholesaleOrdersPage({
               ? `${Math.round((wholesaleRevenue / (retailRevenue + wholesaleRevenue)) * 100)}%`
               : "—"
           }
-          tone="text-emerald-700"
+          tone="text-emerald-300"
         />
       </div>
 
@@ -71,7 +73,7 @@ export default async function AdminWholesaleOrdersPage({
               {rows.map((o) => (
                 <tr key={o.id} className="hover:bg-white/5">
                   <td className="px-4 py-3">
-                    <Link href={`/order/${o.id}`} className="font-medium text-brand-700 hover:underline">
+                    <Link href={`/order/${o.id}`} className="font-medium text-brand-400 hover:underline">
                       #{o.id.slice(-6)}
                     </Link>
                   </td>

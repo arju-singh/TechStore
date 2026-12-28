@@ -101,15 +101,15 @@ export default async function ProductPage({
       />
       {/* Breadcrumb */}
       <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-white/50">
-        <Link href="/" className="hover:text-brand-600">Home</Link>
+        <Link href="/" className="hover:text-brand-300">Home</Link>
         <span>/</span>
-        <Link href="/products" className="hover:text-brand-600">Products</Link>
+        <Link href="/products" className="hover:text-brand-300">Products</Link>
         {category && (
           <>
             <span>/</span>
             <Link
               href={`/products?category=${category.slug}`}
-              className="hover:text-brand-600"
+              className="hover:text-brand-300"
             >
               {category.name}
             </Link>
@@ -121,25 +121,25 @@ export default async function ProductPage({
 
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Image */}
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-white/10 bg-white">
+        <div className="relative aspect-square overflow-hidden rounded-3xl bg-plate-paper">
           <Image
             src={product.image}
             alt={product.name}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-contain p-8"
+            className="object-contain p-10 mix-blend-multiply"
             priority
           />
           {off > 0 && (
-            <span className="absolute left-4 top-4 rounded-full bg-brand-400 px-3 py-1 text-sm font-semibold text-black">
-              {off}% OFF
+            <span className="absolute left-4 top-4 rounded-full bg-black px-3 py-1 font-mono text-xs text-white">
+              −{off}%
             </span>
           )}
         </div>
 
         {/* Info */}
         <div>
-          <span className="text-sm font-medium uppercase tracking-wide text-brand-600">
+          <span className="text-sm font-medium uppercase tracking-wide text-brand-400">
             {product.brand}
           </span>
           <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
@@ -170,7 +170,7 @@ export default async function ProductPage({
           <div className="mt-5 rounded-xl bg-white/5 p-5">
             <PriceTag mrp={product.mrp} price={product.price} size="lg" />
             {saved > 0 && (
-              <p className="mt-1 text-sm font-medium text-green-600">
+              <p className="mt-1 text-sm font-medium text-green-300">
                 You save {formatINR(saved)}
               </p>
             )}
@@ -181,12 +181,12 @@ export default async function ProductPage({
 
           <div className="mt-4 flex items-center gap-2 text-sm">
             {inStock ? (
-              <span className="inline-flex items-center gap-1.5 font-medium text-green-600">
+              <span className="inline-flex items-center gap-1.5 font-medium text-green-300">
                 <span className="h-2 w-2 rounded-full bg-green-500" />
                 In stock ({product.stock} left)
               </span>
             ) : (
-              <span className="font-medium text-red-500">Out of stock</span>
+              <span className="font-medium text-red-400">Out of stock</span>
             )}
           </div>
 
@@ -195,7 +195,7 @@ export default async function ProductPage({
               Sold by{" "}
               <Link
                 href={`/store/${product.vendorSlug}`}
-                className="font-medium text-brand-600 hover:underline"
+                className="font-medium text-brand-400 hover:underline"
               >
                 {product.vendorName}
               </Link>

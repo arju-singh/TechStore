@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import type { Metadata } from "next";
 import { getAllOrders } from "@/lib/orders";
 import { getAllWholesalers } from "@/lib/wholesalers";
@@ -7,6 +8,7 @@ import ExportCsvButton from "@/components/admin/ExportCsvButton";
 export const metadata: Metadata = { title: "Wholesale analytics" };
 
 export default async function WholesaleAnalyticsPage() {
+  await requireAdmin();
   const [all, wholesalers] = await Promise.all([getAllOrders(), getAllWholesalers()]);
   const nameByUser = new Map(wholesalers.map((w) => [w.userId, w.businessName]));
 

@@ -17,13 +17,13 @@ export default function ProductCard({ product }: { product: Product }) {
       href={`/product/${product.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-3 transition duration-300 ease-out hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.05]"
     >
-      <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-xl bg-white">
+      <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-xl bg-plate-paper">
         <Image
           src={product.image}
           alt={product.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-          className="object-contain p-4 transition duration-500 ease-out group-hover:scale-[1.06]"
+          className="object-contain p-4 mix-blend-multiply transition duration-500 ease-out group-hover:scale-[1.06]"
         />
         {product.flashSale ? (
           <span className="absolute left-2 top-2 inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-400 to-brand-400 px-2 py-0.5 text-[11px] font-bold text-black shadow-pop">

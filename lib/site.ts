@@ -34,3 +34,9 @@ export const ACCENT_COLOR = "#9ee65a";
 export function absoluteUrl(path = "/"): string {
   return new URL(path.startsWith("/") ? path : `/${path}`, siteUrl).toString();
 }
+
+/**
+ * Public support address shown on the Contact page. Optional — when unset the
+ * page lists the self-service routes only, rather than inventing an address.
+ */
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "";

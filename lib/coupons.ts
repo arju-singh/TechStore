@@ -54,7 +54,6 @@ export async function listActiveCoupons(): Promise<Coupon[]> {
   if (!hasDatabase) return seedCoupons.filter((c) => c.active);
   await connectToDatabase();
   const docs = await CouponModel.find({ active: true }).lean();
-  if (docs.length === 0) return seedCoupons.filter((c) => c.active);
   return docs.map(toCoupon);
 }
 

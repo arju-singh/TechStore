@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -16,6 +17,7 @@ export default async function AdminStoreDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const { id } = await params;
   const vendor = await getVendorById(id);
   if (!vendor) notFound();
@@ -30,7 +32,7 @@ export default async function AdminStoreDetailPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/stores" className="text-sm font-medium text-brand-600 hover:underline">
+        <Link href="/admin/stores" className="text-sm font-medium text-brand-400 hover:underline">
           ← Stores
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -104,7 +106,7 @@ export default async function AdminStoreDetailPage({
           <ul className="mt-3 divide-y divide-white/10 text-sm">
             {products.map((p) => (
               <li key={p.slug} className="flex items-center justify-between py-2">
-                <Link href={`/product/${p.slug}`} className="text-white/70 hover:text-brand-700">
+                <Link href={`/product/${p.slug}`} className="text-white/70 hover:text-brand-300">
                   {p.name}
                 </Link>
                 <span className="text-white/50">

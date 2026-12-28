@@ -54,17 +54,17 @@ export default async function OrderPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       {justPlaced && (
-        <div className="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4">
+        <div className="mb-6 flex items-center gap-3 rounded-xl border border-green-400/30 bg-green-400/10 p-4">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-600 text-white">
             <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" stroke="currentColor" strokeWidth={2.5}>
               <path d="m5 13 4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
           <div>
-            <p className="font-semibold text-green-800">
+            <p className="font-semibold text-green-300">
               {isQuote ? "Quote request submitted!" : "Order placed successfully!"}
             </p>
-            <p className="text-sm text-green-700">
+            <p className="text-sm text-green-300">
               {isQuote
                 ? "Our team will review your request and get back to you with pricing."
                 : order.paymentMethod === "razorpay"
@@ -79,7 +79,7 @@ export default async function OrderPage({
 
       {/* Quote states */}
       {order.status === "quote_requested" && (
-        <div className="mb-6 rounded-xl border border-purple-200 bg-purple-50 p-4 text-sm text-purple-800">
+        <div className="mb-6 rounded-xl border border-purple-400/30 bg-purple-400/10 p-4 text-sm text-purple-300">
           <p className="font-semibold">Quote requested</p>
           <p className="mt-0.5">
             We've received your request and will respond with pricing shortly.
@@ -137,7 +137,7 @@ export default async function OrderPage({
               <div className="flex-1">
                 <Link
                   href={`/product/${item.slug}`}
-                  className="text-sm font-semibold text-white/80 hover:text-brand-700"
+                  className="text-sm font-semibold text-white/80 hover:text-brand-300"
                 >
                   {item.name}
                 </Link>
@@ -189,7 +189,7 @@ export default async function OrderPage({
             {order.creditDueDate && (
               <div className="flex justify-between">
                 <dt className="text-white/50">Payment due</dt>
-                <dd className="font-medium text-teal-700">{order.creditDueDate}</dd>
+                <dd className="font-medium text-teal-300">{order.creditDueDate}</dd>
               </div>
             )}
             {order.razorpayPaymentId && (
@@ -213,7 +213,7 @@ export default async function OrderPage({
                 <dt className="text-white/50">
                   Coupon{order.couponCode ? ` (${order.couponCode})` : ""}
                 </dt>
-                <dd className="font-medium text-green-600">
+                <dd className="font-medium text-green-300">
                   − {formatINR(order.couponDiscount)}
                 </dd>
               </div>
@@ -235,7 +235,7 @@ export default async function OrderPage({
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/account/orders"
-          className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+          className="rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300"
         >
           View all orders
         </Link>

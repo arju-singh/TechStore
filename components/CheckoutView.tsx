@@ -119,7 +119,7 @@ export default function CheckoutView({
         </p>
         <Link
           href="/products"
-          className="mt-6 inline-block rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+          className="mt-6 inline-block rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300"
         >
           Browse products
         </Link>
@@ -251,7 +251,7 @@ export default function CheckoutView({
           <section className="rounded-xl border border-white/10 bg-white/[0.02] p-6">
             <h2 className="text-lg font-bold text-white">Delivery address</h2>
             {error && (
-              <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="mt-4 rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">
                 {error}
               </div>
             )}
@@ -269,8 +269,8 @@ export default function CheckoutView({
               <div
                 className={`mt-4 rounded-lg px-3 py-2 text-sm ${
                   delivery.serviceable
-                    ? "bg-green-50 text-green-800"
-                    : "bg-red-50 text-red-700"
+                    ? "bg-green-400/10 text-green-300"
+                    : "bg-red-400/10 text-red-400"
                 }`}
               >
                 {delivery.serviceable ? (
@@ -337,7 +337,7 @@ export default function CheckoutView({
                     value={poNumber}
                     onChange={(e) => setPoNumber(e.target.value)}
                     placeholder="Your purchase-order reference"
-                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none transition focus:border-blue-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none transition focus:border-blue-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-blue-400/20"
                   />
                 </label>
               </div>
@@ -355,7 +355,7 @@ export default function CheckoutView({
                   <span className="text-white/60">
                     {i.name} <span className="text-white/40">× {i.qty}</span>
                     {i.unitSavings > 0 && (
-                      <span className="ml-1 rounded bg-emerald-50 px-1 py-0.5 text-[10px] font-semibold text-emerald-700">
+                      <span className="ml-1 rounded bg-emerald-400/10 px-1 py-0.5 text-[10px] font-semibold text-emerald-300">
                         {formatINR(i.unitPrice)}/unit
                       </span>
                     )}
@@ -367,7 +367,7 @@ export default function CheckoutView({
               ))}
             </ul>
             {hasBlockingIssue && (
-              <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700">
+              <p className="mt-3 rounded-md bg-amber-400/10 px-3 py-2 text-xs font-medium text-amber-300">
                 Some items are below their wholesale minimum. Adjust quantities in
                 your cart to continue.
               </p>
@@ -375,19 +375,19 @@ export default function CheckoutView({
             <dl className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm">
               <Row label={`Subtotal (${totals.count} items)`} value={formatINR(totals.subtotal)} />
               {totals.savings > 0 && (
-                <Row label="Discount" value={`− ${formatINR(totals.savings)}`} valueClass="text-green-600" />
+                <Row label="Discount" value={`− ${formatINR(totals.savings)}`} valueClass="text-green-300" />
               )}
               {totals.couponDiscount > 0 && (
                 <Row
                   label={`Coupon (${couponCode})`}
                   value={`− ${formatINR(totals.couponDiscount)}`}
-                  valueClass="text-green-600"
+                  valueClass="text-green-300"
                 />
               )}
               <Row
                 label="Delivery"
                 value={totals.deliveryFee === 0 ? "FREE" : formatINR(totals.deliveryFee)}
-                valueClass={totals.deliveryFee === 0 ? "text-green-600" : ""}
+                valueClass={totals.deliveryFee === 0 ? "text-green-300" : ""}
               />
             </dl>
             <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
@@ -399,7 +399,7 @@ export default function CheckoutView({
             <button
               type="submit"
               disabled={placing || hasBlockingIssue}
-              className="mt-5 w-full rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-5 w-full rounded-lg bg-brand-400 px-6 py-3 text-sm font-semibold text-black hover:bg-brand-300 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {placing
                 ? "Processing…"
@@ -415,7 +415,7 @@ export default function CheckoutView({
                 type="button"
                 onClick={() => submitOrder("quote")}
                 disabled={placing || hasBlockingIssue}
-                className="mt-2 w-full rounded-lg border border-blue-200 bg-blue-50 px-6 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100 disabled:opacity-60"
+                className="mt-2 w-full rounded-lg border border-blue-400/30 bg-blue-400/10 px-6 py-2.5 text-sm font-semibold text-blue-300 hover:bg-blue-400/10 disabled:opacity-60"
               >
                 Request a quote instead
               </button>
@@ -423,7 +423,7 @@ export default function CheckoutView({
 
             <Link
               href="/cart"
-              className="mt-2 block text-center text-sm font-medium text-brand-600 hover:underline"
+              className="mt-2 block text-center text-sm font-medium text-brand-400 hover:underline"
             >
               Back to cart
             </Link>
@@ -464,7 +464,7 @@ function Field({
         autoComplete={autoComplete}
         placeholder={placeholder}
         inputMode={inputMode}
-        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100"
+        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20"
       />
     </label>
   );
@@ -493,7 +493,7 @@ function PaymentOption({
         disabled
           ? "cursor-not-allowed border-white/10 bg-white/5 opacity-60"
           : checked
-          ? "cursor-pointer border-brand-300 bg-brand-50"
+          ? "cursor-pointer border-brand-400/40 bg-brand-400/10"
           : "cursor-pointer border-white/10 hover:bg-white/5"
       }`}
     >
@@ -504,7 +504,7 @@ function PaymentOption({
         checked={checked}
         onChange={onSelect}
         disabled={disabled}
-        className="h-4 w-4 accent-brand-600"
+        className="h-4 w-4 accent-brand-400"
       />
       <span>
         <span className="block text-sm font-semibold text-white/80">{title}</span>

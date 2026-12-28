@@ -35,9 +35,9 @@ export default async function StorePage({
   return (
     <div className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6">
       <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-white/50">
-        <Link href="/" className="hover:text-brand-600">Home</Link>
+        <Link href="/" className="hover:text-brand-300">Home</Link>
         <span>/</span>
-        <Link href="/stores" className="hover:text-brand-600">Stores</Link>
+        <Link href="/stores" className="hover:text-brand-300">Stores</Link>
         <span>/</span>
         <span className="text-white/70">{vendor.name}</span>
       </nav>

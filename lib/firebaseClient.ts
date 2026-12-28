@@ -6,6 +6,7 @@ import {
   updateProfile,
   signOut,
   type Auth,
+  sendEmailVerification,
 } from "firebase/auth";
 import { firebaseWebConfig, firebaseClientConfigured } from "./firebaseConfig";
 
@@ -47,6 +48,12 @@ export async function firebaseSignUp(
   const cred = await createUserWithEmailAndPassword(clientAuth(), email, password);
   if (name.trim()) {
     await updateProfile(cred.user, { displayName: name.trim() });
+  }
+  // Ownership proof for the address. Best-effort: a mail hiccup must not block signup.
+  try {
+    await sendEmailVerification(cred.user);
+  } catch {
+    /* ignored */
   }
   return cred.user.getIdToken();
 }

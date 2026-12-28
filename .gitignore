@@ -20,10 +20,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# env
+# env — every real env file stays local; only the *.example templates are tracked
 .env
-.env.local
-.env*.local
+.env.*
+!.env*.example
 
 # vercel (local project linkage + pulled env — never commit)
 .vercel
@@ -42,3 +42,29 @@ yarn-error.log*
 
 # wholesaler-uploaded verification documents (local disk storage)
 /.uploads/
+
+# credentials / service-account keys (never commit)
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+*.key
+*.p12
+
+# logs & caches
+*.log
+nohup.out
+.eslintcache
+.turbo/
+/blob-report/
+
+# editors / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+
+# Claude Code — personal settings and local tooling (launch.json stays shared)
+.claude/settings.local.json
+.claude/agents/
+.claude/settings/
+.claude/system-prompts/

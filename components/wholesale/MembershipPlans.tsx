@@ -31,7 +31,7 @@ export default function MembershipPlans({ currentTier }: { currentTier: string }
 
   return (
     <div>
-      {error && <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+      {error && <div className="mb-4 rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">{error}</div>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {MEMBERSHIP_PLANS.map((plan) => {
           const active = currentTier === plan.tier;
@@ -39,7 +39,7 @@ export default function MembershipPlans({ currentTier }: { currentTier: string }
             <div
               key={plan.tier}
               className={`flex flex-col rounded-2xl border p-5 ${
-                active ? "border-brand-500 ring-2 ring-brand-100" : "border-white/10"
+                active ? "border-brand-400 ring-2 ring-brand-400/20" : "border-white/10"
               }`}
             >
               <h3 className="text-lg font-bold text-white">{plan.label}</h3>
@@ -58,7 +58,7 @@ export default function MembershipPlans({ currentTier }: { currentTier: string }
                 className={`mt-4 rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 ${
                   active
                     ? "border border-white/10 text-white/70 hover:bg-white/5"
-                    : "bg-brand-600 text-white hover:bg-brand-700"
+                    : "bg-brand-400 text-black hover:bg-brand-300"
                 }`}
               >
                 {busy === plan.tier ? "…" : active ? "Cancel membership" : `Get ${plan.label}`}

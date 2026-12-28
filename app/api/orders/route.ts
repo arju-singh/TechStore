@@ -16,6 +16,10 @@ import { enforceRateLimit, rateLimit } from "@/lib/rateLimit";
 import { validateAddress } from "@/lib/validation";
 import { checkPincode } from "@/lib/delivery";
 import { validateCoupon } from "@/lib/coupons";
+import { hasDatabase } from "@/lib/mongodb";
+import { getWholesalerByUser } from "@/lib/wholesalers";
+import { getCreditTerms, drawCredit, adjustCreditBalance } from "@/lib/creditTerms";
+import { formatINR } from "@/lib/format";
 import { getGateway, toMinorUnits, type GatewayId } from "@/lib/payments";
 
 // Give the checkout path headroom on Vercel: creating an order does several
@@ -260,11 +264,24 @@ export async function POST(request: Request) {
   const releaseStock = () =>
     Promise.all(reserved.map((r) => restoreStock(r.slug, r.qty)));
 
+  // Persist an order for the stock reserved above. If the write fails, the
+  // reservation (and any credit drawn) is rolled back so nothing stays locked.
+  let releaseCredit: () => Promise<unknown> = async () => {};
+  const persistOrder = async (...args: Parameters<typeof createOrder>) => {
+    try {
+      return await createOrder(...args);
+    } catch (err) {
+      await releaseStock();
+      await releaseCredit();
+      throw err;
+    }
+  };
+
   // COD → confirmed immediately. Razorpay → create a pending order, then a
   // matching Razorpay order the client pays for; it becomes "paid" only after
   // /api/payments/verify confirms the signature.
   if (paymentMethod === "cod") {
-    const order = await createOrder(
+    const order = await persistOrder(
       {
         user: user.id,
         items,
@@ -286,9 +303,31 @@ export async function POST(request: Request) {
   // Net-30 credit (approved wholesalers) → confirmed immediately, invoiced with a
   // due date 30 days out. Stock is already reserved above.
   if (paymentMethod === "credit") {
+    // Credit is drawn atomically against the wholesaler's approved line — the
+    // same rule the wholesale checkout enforces. No line, or not enough headroom,
+    // means no credit order.
+    const profile = hasDatabase ? await getWholesalerByUser(user.id) : null;
+    const terms = profile ? await getCreditTerms(profile.id) : null;
+    const drawn =
+      profile && terms && terms.creditLimit > 0
+        ? await drawCredit(profile.id, totals.grandTotal)
+        : null;
+    if (!profile || !terms || !drawn) {
+      await releaseStock();
+      return NextResponse.json(
+        {
+          error:
+            terms && terms.creditLimit > 0
+              ? `Credit limit exceeded: ${formatINR(terms.available)} available, order is ${formatINR(totals.grandTotal)}.`
+              : "No approved credit line. Choose another payment method.",
+        },
+        { status: 400 }
+      );
+    }
+    releaseCredit = () => adjustCreditBalance(profile.id, -totals.grandTotal);
     const due = new Date();
-    due.setDate(due.getDate() + 30);
-    const order = await createOrder(
+    due.setDate(due.getDate() + (terms.termsDays || 30));
+    const order = await persistOrder(
       {
         user: user.id,
         items,
@@ -314,7 +353,7 @@ export async function POST(request: Request) {
   // the checkout webhook. The gateway is whichever online method the shopper
   // chose; both are charged in the store's native currency (INR).
   const gatewayId = paymentMethod as GatewayId; // "razorpay" | "stripe"
-  const pending = await createOrder(
+  const pending = await persistOrder(
     {
       user: user.id,
       items,
@@ -352,14 +391,14 @@ export async function POST(request: Request) {
       },
     });
   } catch (err) {
+    console.error("[orders] payment start failed:", err);
     // Payment couldn't start — release the reserved stock and cancel the order
     // so nothing stays locked behind a checkout that never completes.
     await releaseStock();
     await updateOrderStatus(pending.id, "cancelled");
     return NextResponse.json(
       {
-        error:
-          err instanceof Error ? err.message : "Could not start online payment.",
+        error: "Could not start online payment. Please try again or choose another method.",
       },
       { status: 502 }
     );

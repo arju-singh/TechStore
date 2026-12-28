@@ -8,9 +8,6 @@ import type { Coupon } from "@/lib/coupons";
  * single source of truth for `npm run seed` and the no-database fallback.
  */
 
-/** Picsum placeholder (used only for demo vendor logos). */
-const img = (seed: string) => `https://picsum.photos/seed/${seed}/700/700`;
-
 /** Real product photo on the dummyjson CDN. */
 const dj = (cat: string, slug: string) =>
   `https://cdn.dummyjson.com/product-images/${cat}/${slug}/thumbnail.webp`;
@@ -37,7 +34,7 @@ export const vendors: Vendor[] = [
     email: "seller@gadgetgalaxy.example",
     phone: "+91 98200 10001",
     description: "Independent multi-brand electronics seller — phones and laptops at keen prices, dispatched from Mumbai.",
-    logo: img("vendor-gadget-galaxy"),
+    logo: "",
     status: "approved",
     commissionRate: null,
     gstin: "27AAECG1234F1Z5",
@@ -53,7 +50,7 @@ export const vendors: Vendor[] = [
     email: "hello@soundstage.example",
     phone: "+91 98200 10002",
     description: "Audio specialists. Earbuds, headphones and speakers, hand-picked and demoed before they ship.",
-    logo: img("vendor-soundstage"),
+    logo: "",
     status: "approved",
     commissionRate: 12,
     gstin: "29AAFCS5678K1Z2",
@@ -69,7 +66,7 @@ export const vendors: Vendor[] = [
     email: "store@snapgear.example",
     phone: "+91 98200 10003",
     description: "Tablets, wearables and creator gear from a family-run shop — with real advice.",
-    logo: img("vendor-snapgear"),
+    logo: "",
     status: "approved",
     commissionRate: null,
     gstin: "07AAGCS9012M1Z8",

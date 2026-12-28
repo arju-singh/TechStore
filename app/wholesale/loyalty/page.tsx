@@ -35,7 +35,7 @@ export default async function WholesaleLoyaltyPage() {
                 <span className="text-white/70">
                   {t.createdAt.slice(0, 10)} · {t.reason}
                 </span>
-                <span className={t.delta >= 0 ? "font-medium text-emerald-700" : "font-medium text-red-600"}>
+                <span className={t.delta >= 0 ? "font-medium text-emerald-300" : "font-medium text-red-400"}>
                   {t.delta >= 0 ? "+" : ""}
                   {t.delta}
                 </span>

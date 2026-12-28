@@ -20,6 +20,14 @@ html {
   h1, h2, h3, h4 {
     @apply font-semibold tracking-tight;
   }
+  :focus-visible {
+    outline: 2px solid rgba(158, 230, 90, 0.6);
+    outline-offset: 2px;
+  }
+  /* Keep native controls (selects, date pickers, scrollbars) dark. */
+  html {
+    color-scheme: dark;
+  }
   a {
     @apply transition-colors duration-200;
   }
@@ -31,6 +39,24 @@ html {
 @layer components {
   .text-gradient {
     @apply bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent;
+  }
+
+  /* Opaque raised surface for menus, popovers and dialogs (never see-through). */
+  .surface {
+    @apply rounded-2xl border border-white/10 bg-[#131315] shadow-glow-lg;
+  }
+
+  /* Shared form control */
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 transition focus:border-brand-400/60 focus:outline-none focus:ring-2 focus:ring-brand-400/20;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.2em] text-brand-400;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl;
   }
 
   .glass {
@@ -67,18 +93,6 @@ html {
     @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
   }
 
-  /* Scroll-reveal: paired with components/Reveal.tsx (IntersectionObserver). */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal.is-in {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -95,9 +109,5 @@ html {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }

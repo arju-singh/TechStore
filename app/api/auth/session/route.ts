@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createFirebaseSession, firebaseAuthEnabled } from "@/lib/auth";
+import { EmailNotVerifiedError } from "@/lib/users";
 import { enforceRateLimit } from "@/lib/rateLimit";
 
 /**
@@ -36,7 +37,10 @@ export async function POST(request: Request) {
   try {
     const user = await createFirebaseSession(idToken);
     return NextResponse.json({ user });
-  } catch {
+  } catch (err) {
+    if (err instanceof EmailNotVerifiedError) {
+      return NextResponse.json({ error: err.message }, { status: 403 });
+    }
     // Generic message — never leak whether the token was expired vs malformed.
     return NextResponse.json(
       { error: "Could not establish a session. Please sign in again." },

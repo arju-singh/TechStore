@@ -12,9 +12,9 @@ type Action = {
 
 const ACTIONS: Action[] = [
   { status: "approved", label: "Approve", className: "bg-emerald-600 text-white hover:bg-emerald-700" },
-  { status: "needs_docs", label: "Request docs", className: "border border-amber-300 text-amber-700 hover:bg-amber-50", needsReason: true },
-  { status: "rejected", label: "Reject", className: "border border-red-300 text-red-600 hover:bg-red-50", needsReason: true },
-  { status: "suspended", label: "Suspend", className: "border border-orange-300 text-orange-700 hover:bg-orange-50" },
+  { status: "needs_docs", label: "Request docs", className: "border border-amber-400/30 text-amber-300 hover:bg-amber-400/10", needsReason: true },
+  { status: "rejected", label: "Reject", className: "border border-red-400/30 text-red-400 hover:bg-red-400/10", needsReason: true },
+  { status: "suspended", label: "Suspend", className: "border border-orange-400/30 text-orange-300 hover:bg-orange-400/10" },
   { status: "blacklisted", label: "Blacklist", className: "border border-white/15 text-white/70 hover:bg-white/10" },
 ];
 
@@ -67,7 +67,7 @@ export default function WholesalerStatusControl({
           <button
             onClick={() => apply(reasonFor.status, reason)}
             disabled={busy || reason.trim().length < 3}
-            className="rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+            className="rounded-md bg-brand-400 px-3 py-1.5 text-xs font-semibold text-black hover:bg-brand-300 disabled:opacity-50"
           >
             {busy ? "Saving…" : "Confirm"}
           </button>
@@ -77,7 +77,7 @@ export default function WholesalerStatusControl({
           >
             Cancel
           </button>
-          {error && <span className="text-xs text-red-500">{error}</span>}
+          {error && <span className="text-xs text-red-400">{error}</span>}
         </div>
       </div>
     );
@@ -95,7 +95,7 @@ export default function WholesalerStatusControl({
           {a.label}
         </button>
       ))}
-      {error && <span className="text-xs text-red-500">{error}</span>}
+      {error && <span className="text-xs text-red-400">{error}</span>}
     </div>
   );
 }

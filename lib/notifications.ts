@@ -78,6 +78,16 @@ export interface NotifyInput {
   meta?: Record<string, unknown>;
 }
 
+/** User-supplied text (business names etc.) must never be interpreted as HTML in mail. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 /** Persist an in-app notification and (if configured) deliver a real email. */
 export async function notify(input: NotifyInput): Promise<Notification> {
   requireDatabase();
@@ -86,7 +96,7 @@ export async function notify(input: NotifyInput): Promise<Notification> {
     ? await deliverEmail(
         input.email,
         input.title,
-        `<p>${input.body ?? input.title}</p>`
+        `<p>${escapeHtml((input.body ?? input.title).slice(0, 2000))}</p>`
       )
     : "skipped";
   const doc = await NotificationModel.create({

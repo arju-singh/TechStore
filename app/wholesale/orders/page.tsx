@@ -25,7 +25,7 @@ export default async function WholesaleOrdersPage() {
       {orders.length === 0 ? (
         <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-12 text-center text-sm text-white/50">
           No wholesale orders yet.{" "}
-          <Link href="/wholesale/catalog" className="font-medium text-brand-600 hover:underline">
+          <Link href="/wholesale/catalog" className="font-medium text-brand-400 hover:underline">
             Browse the catalog →
           </Link>
         </div>
@@ -45,7 +45,7 @@ export default async function WholesaleOrdersPage() {
               {orders.map((o) => (
                 <tr key={o.id} className="hover:bg-white/5">
                   <td className="px-4 py-3">
-                    <Link href={`/order/${o.id}`} className="font-medium text-brand-700 hover:underline">
+                    <Link href={`/order/${o.id}`} className="font-medium text-brand-400 hover:underline">
                       #{o.id.slice(-6)}
                     </Link>
                   </td>
@@ -54,7 +54,7 @@ export default async function WholesaleOrdersPage() {
                   <td className="px-4 py-3 font-medium text-white/80">{formatINR(o.total)}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <Link href={`/order/${o.id}/invoice`} className="text-xs font-medium text-brand-600 hover:underline">
+                      <Link href={`/order/${o.id}/invoice`} className="text-xs font-medium text-brand-400 hover:underline">
                         Tax invoice
                       </Link>
                       <ReorderButton lines={o.items.map((it) => ({ slug: it.slug, qty: it.qty }))} />

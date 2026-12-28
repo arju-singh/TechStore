@@ -81,7 +81,7 @@ export default function VolumePricing({
           Buy more, save more
         </span>
         {!isWholesaler && hasWholesale && (
-          <Link href="/become-a-wholesaler" className="text-xs font-semibold text-blue-700 hover:underline">
+          <Link href="/become-a-wholesaler" className="text-xs font-semibold text-blue-300 hover:underline">
             For Business →
           </Link>
         )}
@@ -107,8 +107,8 @@ export default function VolumePricing({
                     <span
                       className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                         r.locked
-                          ? "bg-blue-50 text-blue-700"
-                          : "bg-emerald-50 text-emerald-700"
+                          ? "bg-blue-400/10 text-blue-300"
+                          : "bg-emerald-400/10 text-emerald-300"
                       }`}
                     >
                       {r.note}

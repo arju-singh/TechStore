@@ -25,7 +25,7 @@ export default async function VendorEditProductPage({
 
   return (
     <div>
-      <Link href="/vendor/products" className="text-sm font-medium text-brand-600 hover:underline">
+      <Link href="/vendor/products" className="text-sm font-medium text-brand-400 hover:underline">
         ← Products
       </Link>
       <h1 className="mb-6 mt-2 text-2xl font-bold text-white">

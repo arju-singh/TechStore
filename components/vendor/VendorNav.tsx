@@ -29,7 +29,7 @@ export default function VendorNav() {
             href={link.href}
             className={`block rounded-lg px-3 py-2 text-sm font-medium transition ${
               active
-                ? "bg-brand-50 text-brand-700"
+                ? "bg-brand-400/10 text-brand-400"
                 : "text-white/70 hover:bg-white/10"
             }`}
           >

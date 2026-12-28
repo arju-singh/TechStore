@@ -54,7 +54,7 @@ export default function CreditTermsControl({
       </div>
       <p className="text-xs text-white/40">Outstanding balance: ₹{currentBalance}</p>
       <div className="flex items-center gap-2">
-        <button onClick={save} disabled={busy} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+        <button onClick={save} disabled={busy} className="rounded-lg bg-brand-400 px-4 py-2 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-60">
           {busy ? "Saving…" : "Save credit line"}
         </button>
         {msg && <span className="text-xs text-white/50">{msg}</span>}

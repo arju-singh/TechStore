@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { payoutSummaryForAllVendors, listPayouts } from "@/lib/payouts";
@@ -7,6 +8,7 @@ import PayoutButton from "@/components/admin/PayoutButton";
 export const metadata: Metadata = { title: "Payouts" };
 
 export default async function AdminPayoutsPage() {
+  await requireAdmin();
   const [summaries, payouts] = await Promise.all([
     payoutSummaryForAllVendors(),
     listPayouts(),
@@ -56,7 +58,7 @@ export default async function AdminPayoutsPage() {
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/stores/${r.vendor.id}`}
-                      className="font-medium text-brand-700 hover:underline"
+                      className="font-medium text-brand-400 hover:underline"
                     >
                       {r.vendor.name}
                     </Link>

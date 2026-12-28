@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -11,6 +12,7 @@ export default async function EditProductPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await requireAdmin();
   const { slug } = await params;
   const [product, categories] = await Promise.all([
     getProductBySlug(slug),
@@ -20,7 +22,7 @@ export default async function EditProductPage({
 
   return (
     <div>
-      <Link href="/admin/products" className="text-sm font-medium text-brand-600 hover:underline">
+      <Link href="/admin/products" className="text-sm font-medium text-brand-400 hover:underline">
         ← Products
       </Link>
       <h1 className="mb-6 mt-2 text-2xl font-bold text-white">

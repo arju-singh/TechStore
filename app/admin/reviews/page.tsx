@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import type { Metadata } from "next";
 import { getAllReviews } from "@/lib/reviews";
 import ReviewModerationTable from "@/components/admin/ReviewModerationTable";
@@ -5,6 +6,7 @@ import ReviewModerationTable from "@/components/admin/ReviewModerationTable";
 export const metadata: Metadata = { title: "Reviews" };
 
 export default async function AdminReviewsPage() {
+  await requireAdmin();
   const reviews = await getAllReviews();
   const published = reviews.filter((r) => r.status === "published").length;
   const hidden = reviews.length - published;

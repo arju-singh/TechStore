@@ -58,7 +58,7 @@ export default async function BecomeWholesalerPage() {
           </a>
           <Link
             href="/products"
-            className="rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/[0.02]/10"
+            className="rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
           >
             Browse products
           </Link>
@@ -83,7 +83,7 @@ export default async function BecomeWholesalerPage() {
         <h2 className="text-xl font-bold text-white">Apply for a wholesale account</h2>
 
         {!hasDatabase || !moduleEnabled ? (
-          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-800">
+          <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 p-6 text-sm text-amber-300">
             Wholesale applications are currently unavailable. Please check back
             later.
           </div>
@@ -95,7 +95,7 @@ export default async function BecomeWholesalerPage() {
             <div className="mt-4 flex gap-3">
               <Link
                 href="/login?redirect=/become-a-wholesaler"
-                className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+                className="rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300"
               >
                 Log in
               </Link>
@@ -128,32 +128,32 @@ function ApplicationStatus({
 }) {
   const map: Record<string, { tone: string; title: string; body: string }> = {
     pending: {
-      tone: "border-amber-200 bg-amber-50 text-amber-800",
+      tone: "border-amber-400/30 bg-amber-400/10 text-amber-300",
       title: "Application under review",
       body: `Thanks for applying, ${businessName}. An admin is reviewing your documents — you'll be notified once it's decided.`,
     },
     needs_docs: {
-      tone: "border-orange-200 bg-orange-50 text-orange-800",
+      tone: "border-orange-400/30 bg-orange-400/10 text-orange-300",
       title: "More documents needed",
       body: `We need additional documents for ${businessName}. Please re-upload from your wholesale portal.`,
     },
     approved: {
-      tone: "border-emerald-200 bg-emerald-50 text-emerald-800",
+      tone: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
       title: "You're approved!",
       body: `${businessName} is an approved wholesaler. Open your wholesale portal to shop at bulk prices.`,
     },
     rejected: {
-      tone: "border-red-200 bg-red-50 text-red-700",
+      tone: "border-red-400/30 bg-red-400/10 text-red-400",
       title: "Application not approved",
       body: `Unfortunately your application for ${businessName} wasn't approved. Contact support if you think this is a mistake.`,
     },
     suspended: {
-      tone: "border-orange-200 bg-orange-50 text-orange-800",
+      tone: "border-orange-400/30 bg-orange-400/10 text-orange-300",
       title: "Account suspended",
       body: `${businessName} is currently suspended. Contact support to resolve this.`,
     },
     blacklisted: {
-      tone: "border-red-200 bg-red-50 text-red-700",
+      tone: "border-red-400/30 bg-red-400/10 text-red-400",
       title: "Account blocked",
       body: `${businessName} has been blocked from wholesale access.`,
     },

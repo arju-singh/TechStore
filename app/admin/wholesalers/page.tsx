@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllWholesalers } from "@/lib/wholesalers";
@@ -7,11 +8,11 @@ import WholesalerStatusControl from "@/components/admin/WholesalerStatusControl"
 export const metadata: Metadata = { title: "Wholesalers" };
 
 const BADGE: Record<WholesalerStatus, string> = {
-  pending: "bg-amber-50 text-amber-700",
-  approved: "bg-emerald-50 text-emerald-700",
-  rejected: "bg-red-50 text-red-600",
-  needs_docs: "bg-orange-50 text-orange-700",
-  suspended: "bg-orange-50 text-orange-700",
+  pending: "bg-amber-400/10 text-amber-300",
+  approved: "bg-emerald-400/10 text-emerald-300",
+  rejected: "bg-red-400/10 text-red-400",
+  needs_docs: "bg-orange-400/10 text-orange-300",
+  suspended: "bg-orange-400/10 text-orange-300",
   blacklisted: "bg-white/10 text-white/70",
 };
 
@@ -30,6 +31,7 @@ export default async function AdminWholesalersPage({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
+  await requireAdmin();
   const { status } = await searchParams;
   const all = await getAllWholesalers();
   const pending = all.filter((w) => w.status === "pending").length;
@@ -53,7 +55,7 @@ export default async function AdminWholesalersPage({
               key={f.key}
               href={f.key === "all" ? "/admin/wholesalers" : `/admin/wholesalers?status=${f.key}`}
               className={`rounded-full px-3 py-1 text-sm font-medium transition ${
-                active === f.key ? "bg-brand-600 text-white" : "bg-white/10 text-white/70 hover:bg-white/10"
+                active === f.key ? "bg-brand-400 text-black" : "bg-white/10 text-white/70 hover:bg-white/10"
               }`}
             >
               {f.label} ({count})
@@ -83,7 +85,7 @@ export default async function AdminWholesalersPage({
                 {rows.map((w) => (
                   <tr key={w.id} className="hover:bg-white/5">
                     <td className="px-4 py-3">
-                      <Link href={`/admin/wholesalers/${w.id}`} className="font-medium text-brand-700 hover:underline">
+                      <Link href={`/admin/wholesalers/${w.id}`} className="font-medium text-brand-400 hover:underline">
                         {w.businessName}
                       </Link>
                       <div className="text-xs text-white/40">

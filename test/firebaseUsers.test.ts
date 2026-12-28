@@ -37,11 +37,30 @@ describe("linkOrCreateFirebaseUser (in-memory path)", () => {
       uid: "fb_link_1",
       email: "LEGACY@example.com", // case-insensitive match
       name: "Ignored Name",
+      emailVerified: true,
     });
     expect(linked.id).toBe(legacy.id); // same underlying account
     expect(linked.role).toBe("admin"); // role preserved, not reset to customer
     expect(linked.firebaseUid).toBe("fb_link_1");
     expect(linked.name).toBe("Legacy Admin"); // existing name kept
+  });
+
+  it("refuses to link an existing account when the email is unverified", async () => {
+    const victim = await createUser({
+      name: "Victim",
+      email: "victim@example.com",
+      passwordHash: "bcrypt-hash",
+    });
+    await expect(
+      linkOrCreateFirebaseUser({ uid: "fb_attacker", email: "victim@example.com" })
+    ).rejects.toThrow(/verify your email/i);
+    // A verified owner of the address can still link it.
+    const linked = await linkOrCreateFirebaseUser({
+      uid: "fb_owner",
+      email: "victim@example.com",
+      emailVerified: true,
+    });
+    expect(linked.id).toBe(victim.id);
   });
 
   it("is idempotent — the same uid always resolves to the same record", async () => {

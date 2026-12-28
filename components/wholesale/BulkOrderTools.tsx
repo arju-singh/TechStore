@@ -114,7 +114,7 @@ export default function BulkOrderTools({ templates }: { templates: Template[] })
             placeholder="Template name"
             className="flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm"
           />
-          <button onClick={saveTemplate} disabled={busy} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50">
+          <button onClick={saveTemplate} disabled={busy} className="rounded-lg bg-brand-400 px-4 py-2 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-50">
             Save
           </button>
         </div>
@@ -132,10 +132,10 @@ export default function BulkOrderTools({ templates }: { templates: Template[] })
                   {t.name} <span className="text-white/40">· {t.lines.length} items</span>
                 </span>
                 <span className="flex items-center gap-3">
-                  <button onClick={() => applyTemplate(t)} disabled={busy} className="text-xs font-medium text-brand-600 hover:underline disabled:opacity-50">
+                  <button onClick={() => applyTemplate(t)} disabled={busy} className="text-xs font-medium text-brand-400 hover:underline disabled:opacity-50">
                     Add to cart
                   </button>
-                  <button onClick={() => deleteTemplate(t.id)} className="text-xs font-medium text-red-600 hover:underline">
+                  <button onClick={() => deleteTemplate(t.id)} className="text-xs font-medium text-red-400 hover:underline">
                     Delete
                   </button>
                 </span>
@@ -143,7 +143,7 @@ export default function BulkOrderTools({ templates }: { templates: Template[] })
             ))}
           </ul>
         )}
-        <Link href="/wholesale/cart" className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline">
+        <Link href="/wholesale/cart" className="mt-3 inline-block text-sm font-medium text-brand-400 hover:underline">
           Go to bulk cart →
         </Link>
       </section>
@@ -158,7 +158,7 @@ export default function BulkOrderTools({ templates }: { templates: Template[] })
           placeholder={"nova-lite-4g,20\necho-buds-pro,50"}
           className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-sm"
         />
-        <button onClick={applyCsv} disabled={busy} className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50">
+        <button onClick={applyCsv} disabled={busy} className="mt-2 rounded-lg bg-brand-400 px-4 py-2 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-50">
           Add CSV items to cart
         </button>
       </section>

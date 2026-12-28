@@ -8,10 +8,10 @@ import RfqResponder from "@/components/vendor/RfqResponder";
 export const metadata: Metadata = { title: "Quotes (RFQ)" };
 
 const BADGE: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-700",
-  accepted: "bg-emerald-50 text-emerald-700",
-  rejected: "bg-red-50 text-red-600",
-  countered: "bg-blue-50 text-blue-700",
+  pending: "bg-amber-400/10 text-amber-300",
+  accepted: "bg-emerald-400/10 text-emerald-300",
+  rejected: "bg-red-400/10 text-red-400",
+  countered: "bg-blue-400/10 text-blue-300",
 };
 
 export default async function VendorRfqsPage() {
@@ -47,7 +47,7 @@ export default async function VendorRfqsPage() {
                   </div>
                   {r.notes && <p className="mt-1 text-sm text-white/70">“{r.notes}”</p>}
                   {r.status === "countered" && (
-                    <p className="mt-1 text-xs text-blue-700">
+                    <p className="mt-1 text-xs text-blue-300">
                       You countered at {formatINR(r.vendorCounterPrice)}/unit.
                     </p>
                   )}
