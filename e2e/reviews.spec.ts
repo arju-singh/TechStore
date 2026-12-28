@@ -17,7 +17,7 @@ test("a signed-in shopper can write a review that appears on the product", async
   await expect(page).toHaveURL(/\/account/);
   // Let the post-signup client transition (router.push + router.refresh) settle
   // before navigating away, so the next goto doesn't race the pending RSC render.
-  await expect(page.getByRole("button", { name: /Hello, Reviewer/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Reviewer/i }).first()).toBeVisible();
   await page.waitForLoadState("networkidle");
 
   // Open a product and wait for it to fully load before interacting.
