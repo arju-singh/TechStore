@@ -59,7 +59,7 @@ export default function RfqConvertButton({
 
   return (
     <div className="mt-2 space-y-2 rounded-lg border border-white/10 bg-white/5 p-3">
-      {error && <div className="text-xs text-red-600">{error}</div>}
+      {error && <div className="text-xs text-red-400">{error}</div>}
       <div className="grid grid-cols-2 gap-2">
         <input value={addr.fullName} onChange={(e) => set("fullName", e.target.value)} placeholder="Full name" className={CELL} />
         <input value={addr.phone} onChange={(e) => set("phone", e.target.value)} placeholder="Phone" className={CELL} />
@@ -77,7 +77,7 @@ export default function RfqConvertButton({
         </label>
       </div>
       <div className="flex items-center gap-2">
-        <button onClick={convert} disabled={busy} className="rounded bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">
+        <button onClick={convert} disabled={busy} className="rounded bg-brand-400 px-3 py-1.5 text-xs font-semibold text-black disabled:opacity-50">
           {busy ? "Placing…" : "Place order"}
         </button>
         <button onClick={() => setOpen(false)} className="text-xs text-white/50">Cancel</button>

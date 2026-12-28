@@ -9,10 +9,10 @@ import RfqConvertButton from "@/components/wholesale/RfqConvertButton";
 export const metadata: Metadata = { title: "My quotes" };
 
 const BADGE: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-700",
-  accepted: "bg-emerald-50 text-emerald-700",
-  rejected: "bg-red-50 text-red-600",
-  countered: "bg-blue-50 text-blue-700",
+  pending: "bg-amber-400/10 text-amber-300",
+  accepted: "bg-emerald-400/10 text-emerald-300",
+  rejected: "bg-red-400/10 text-red-400",
+  countered: "bg-blue-400/10 text-blue-300",
 };
 
 export default async function WholesaleRfqsPage() {
@@ -57,7 +57,7 @@ export default async function WholesaleRfqsPage() {
                     </div>
                     {r.vendorNote && <p className="mt-1 text-sm text-white/70">Vendor: “{r.vendorNote}”</p>}
                     {r.convertedOrderId && (
-                      <p className="mt-1 text-xs text-emerald-700">Converted to an order.</p>
+                      <p className="mt-1 text-xs text-emerald-300">Converted to an order.</p>
                     )}
                   </div>
                   <span className={`rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${BADGE[r.status] ?? "bg-white/10 text-white/70"}`}>

@@ -29,7 +29,7 @@ export default async function WholesaleLayout({
             <span className="truncate text-sm text-white/50">{profile.businessName}</span>
           </div>
           <WholesaleNav />
-          <Link href="/" className="mt-4 block text-sm font-medium text-brand-600 hover:underline">
+          <Link href="/" className="mt-4 block text-sm font-medium text-brand-400 hover:underline">
             ← Back to store
           </Link>
         </aside>

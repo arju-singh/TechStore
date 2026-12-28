@@ -42,12 +42,12 @@ export default function RfqRequestButton({
   }
 
   if (done) {
-    return <p className="mt-1 text-[11px] text-emerald-700">Quote requested ✓</p>;
+    return <p className="mt-1 text-[11px] text-emerald-300">Quote requested ✓</p>;
   }
 
   if (!open) {
     return (
-      <button onClick={() => setOpen(true)} className="mt-1 text-[11px] font-medium text-brand-600 hover:underline">
+      <button onClick={() => setOpen(true)} className="mt-1 text-[11px] font-medium text-brand-400 hover:underline">
         Request a quote for a larger order →
       </button>
     );
@@ -55,14 +55,14 @@ export default function RfqRequestButton({
 
   return (
     <div className="mt-2 space-y-1.5 rounded-lg border border-white/10 bg-white/5 p-2">
-      {error && <div className="text-[11px] text-red-600">{error}</div>}
+      {error && <div className="text-[11px] text-red-400">{error}</div>}
       <div className="flex gap-1.5">
         <input value={qty} onChange={(e) => setQty(e.target.value)} type="number" placeholder="Qty" className={CELL} />
         <input value={proposedPrice} onChange={(e) => setProposedPrice(e.target.value)} type="number" placeholder="₹/unit (optional)" className={CELL} />
       </div>
       <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Notes (optional)" className={`${CELL} w-full`} />
       <div className="flex items-center gap-2">
-        <button onClick={submit} disabled={busy || !qty} className="rounded bg-brand-600 px-2 py-1 text-[11px] font-semibold text-white disabled:opacity-50">
+        <button onClick={submit} disabled={busy || !qty} className="rounded bg-brand-400 px-2 py-1 text-[11px] font-semibold text-black disabled:opacity-50">
           {busy ? "Sending…" : "Send RFQ"}
         </button>
         <button onClick={() => setOpen(false)} className="text-[11px] text-white/50">Cancel</button>

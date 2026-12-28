@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllVendors } from "@/lib/vendors";
@@ -8,10 +9,10 @@ import VendorStatusControl from "@/components/admin/VendorStatusControl";
 export const metadata: Metadata = { title: "Stores" };
 
 const STATUS_BADGE: Record<VendorStatus, string> = {
-  pending: "bg-amber-50 text-amber-700",
-  approved: "bg-emerald-50 text-emerald-700",
-  suspended: "bg-orange-50 text-orange-700",
-  rejected: "bg-red-50 text-red-600",
+  pending: "bg-amber-400/10 text-amber-300",
+  approved: "bg-emerald-400/10 text-emerald-300",
+  suspended: "bg-orange-400/10 text-orange-300",
+  rejected: "bg-red-400/10 text-red-400",
 };
 
 const FILTERS: { key: string; label: string }[] = [
@@ -27,6 +28,7 @@ export default async function AdminStoresPage({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
+  await requireAdmin();
   const { status } = await searchParams;
   const all = await getAllVendors();
   const platformDefault = platformCommissionRate();
@@ -58,7 +60,7 @@ export default async function AdminStoresPage({
               href={f.key === "all" ? "/admin/stores" : `/admin/stores?status=${f.key}`}
               className={`rounded-full px-3 py-1 text-sm font-medium transition ${
                 isActive
-                  ? "bg-brand-600 text-white"
+                  ? "bg-brand-400 text-black"
                   : "bg-white/10 text-white/70 hover:bg-white/10"
               }`}
             >
@@ -91,7 +93,7 @@ export default async function AdminStoresPage({
                     <td className="px-4 py-3">
                       <Link
                         href={`/admin/stores/${v.id}`}
-                        className="font-medium text-brand-700 hover:underline"
+                        className="font-medium text-brand-400 hover:underline"
                       >
                         {v.name}
                       </Link>

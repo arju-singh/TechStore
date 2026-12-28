@@ -22,18 +22,19 @@ export default function WishlistButton({
 
   return (
     <button
+      type="button"
       onClick={onClick}
       aria-label={active ? "Remove from wishlist" : "Add to wishlist"}
       aria-pressed={active}
-      className={`flex h-8 w-8 items-center justify-center rounded-full border border-amz-border bg-white/90 shadow-soft transition hover:scale-110 ${className}`}
+      className={`flex h-8 w-8 items-center justify-center rounded-full bg-black/5 backdrop-blur transition hover:scale-110 hover:bg-black/10 ${className}`}
     >
       <svg
         viewBox="0 0 24 24"
-        className={`h-4 w-4 transition ${active ? "fill-amz-deal text-amz-deal" : "fill-none text-ink/50"}`}
+        className={`h-4 w-4 transition ${active ? "fill-red-500 text-red-500" : "fill-none text-zinc-500"}`}
         stroke="currentColor"
         strokeWidth={2}
       >
-        <path d="M12 21s-7.5-4.9-10-9.3C.4 8.4 2 4.5 5.6 4.5c2 0 3.3 1.1 4.4 2.6 1.1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.2 3.9 3.6 7.2C19.5 16.1 12 21 12 21Z" strokeLinejoin="round" />
+        <path d="M12 20.500s-7.500-4.700-9.300-9.200C1.300 7.900 3.300 4.500 6.600 4.500c2.100 0 3.700 1.200 5.400 3.200 1.700-2 3.300-3.200 5.400-3.200 3.300 0 5.300 3.400 3.900 6.800C19.500 15.800 12 20.500 12 20.500Z" strokeLinejoin="round" />
       </svg>
     </button>
   );

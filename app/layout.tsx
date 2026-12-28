@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,6 +15,14 @@ import {
   SITE_DESCRIPTION,
   THEME_COLOR,
 } from "@/lib/site";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const TITLE_DEFAULT = `${SITE_NAME} — ${SITE_TAGLINE}`;
 
@@ -101,7 +110,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${display.variable}`}>
       <body className="flex min-h-screen flex-col">
         {/* Keyboard/screen-reader users can jump past the nav straight to content. */}
         <a

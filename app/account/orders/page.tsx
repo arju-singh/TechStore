@@ -24,7 +24,7 @@ export default async function OrdersPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-white sm:text-3xl">Your orders</h1>
-        <Link href="/account" className="text-sm font-medium text-brand-600 hover:underline">
+        <Link href="/account" className="text-sm font-medium text-brand-400 hover:underline">
           ← Account
         </Link>
       </div>
@@ -37,7 +37,7 @@ export default async function OrdersPage() {
           </p>
           <Link
             href="/products"
-            className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+            className="mt-4 inline-block rounded-lg bg-brand-400 px-4 py-2 text-sm font-semibold text-black hover:bg-brand-300"
           >
             Start shopping
           </Link>
@@ -50,7 +50,7 @@ export default async function OrdersPage() {
               <li key={order.id}>
                 <Link
                   href={`/order/${order.id}`}
-                  className="block rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-brand-300 hover:shadow-md"
+                  className="block rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-brand-400/40 hover:shadow-md"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>

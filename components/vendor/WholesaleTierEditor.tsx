@@ -85,7 +85,7 @@ export default function WholesaleTierEditor({
     return (
       <button
         onClick={() => setOpen(true)}
-        className="text-xs font-medium text-brand-600 hover:underline"
+        className="text-xs font-medium text-brand-400 hover:underline"
       >
         {initial.enabled ? "Edit wholesale" : "Set wholesale pricing"}
       </button>
@@ -94,11 +94,11 @@ export default function WholesaleTierEditor({
 
   return (
     <div className="mt-2 rounded-lg border border-white/10 bg-white/5 p-3">
-      {error && <div className="mb-2 rounded bg-red-50 px-3 py-2 text-xs text-red-700">{error}</div>}
-      {msg && <div className="mb-2 rounded bg-emerald-50 px-3 py-2 text-xs text-emerald-700">{msg}</div>}
+      {error && <div className="mb-2 rounded bg-red-400/10 px-3 py-2 text-xs text-red-400">{error}</div>}
+      {msg && <div className="mb-2 rounded bg-emerald-400/10 px-3 py-2 text-xs text-emerald-300">{msg}</div>}
 
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} className="h-4 w-4 accent-brand-600" />
+        <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} className="h-4 w-4 accent-brand-400" />
         Offer wholesale pricing on this product
       </label>
 
@@ -127,13 +127,13 @@ export default function WholesaleTierEditor({
                       <input value={r.unitPrice} onChange={(e) => setRow(i, "unitPrice", e.target.value)} type="number" className={CELL} />
                     </td>
                     <td className="py-1">
-                      <button onClick={() => removeRow(i)} className="text-white/40 hover:text-red-600">×</button>
+                      <button onClick={() => removeRow(i)} className="text-white/40 hover:text-red-400">×</button>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <button onClick={addRow} className="mt-1 text-xs font-medium text-brand-600 hover:underline">
+            <button onClick={addRow} className="mt-1 text-xs font-medium text-brand-400 hover:underline">
               + Add tier
             </button>
           </div>
@@ -147,7 +147,7 @@ export default function WholesaleTierEditor({
       )}
 
       <div className="mt-3 flex items-center gap-2">
-        <button onClick={save} disabled={saving} className="rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-50">
+        <button onClick={save} disabled={saving} className="rounded-md bg-brand-400 px-3 py-1.5 text-xs font-semibold text-black hover:bg-brand-300 disabled:opacity-50">
           {saving ? "Saving…" : "Save"}
         </button>
         <button onClick={() => setOpen(false)} className="text-xs font-medium text-white/50 hover:text-white/70">

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import type { Metadata } from "next";
 import { getAllFlashSales } from "@/lib/flashSales";
 import { getProducts } from "@/lib/products";
@@ -6,6 +7,7 @@ import FlashSaleManager from "@/components/admin/FlashSaleManager";
 export const metadata: Metadata = { title: "Flash sales" };
 
 export default async function AdminFlashSalesPage() {
+  await requireAdmin();
   const [sales, products] = await Promise.all([getAllFlashSales(), getProducts()]);
   const productLite = products.map((p) => ({ slug: p.slug, name: p.name, price: p.price }));
 

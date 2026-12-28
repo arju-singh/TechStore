@@ -1,9 +1,11 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { getProducts } from "@/lib/products";
 import { getAllOrders } from "@/lib/orders";
 import { formatINR } from "@/lib/format";
 
 export default async function AdminDashboard() {
+  await requireAdmin();
   const [products, orders] = await Promise.all([getProducts(), getAllOrders()]);
 
   const revenue = orders
@@ -33,16 +35,16 @@ export default async function AdminDashboard() {
           <ul className="mt-3 space-y-1.5 text-sm text-white/70">
             <li className="flex justify-between">
               <span>Low stock (≤ 10)</span>
-              <span className="font-semibold text-amber-600">{lowStock}</span>
+              <span className="font-semibold text-amber-300">{lowStock}</span>
             </li>
             <li className="flex justify-between">
               <span>Out of stock</span>
-              <span className="font-semibold text-red-600">{outOfStock}</span>
+              <span className="font-semibold text-red-400">{outOfStock}</span>
             </li>
           </ul>
           <Link
             href="/admin/products"
-            className="mt-4 inline-block text-sm font-medium text-brand-600 hover:underline"
+            className="mt-4 inline-block text-sm font-medium text-brand-400 hover:underline"
           >
             Manage products →
           </Link>
@@ -53,7 +55,7 @@ export default async function AdminDashboard() {
           <div className="mt-3 flex flex-wrap gap-2">
             <Link
               href="/admin/products/new"
-              className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+              className="rounded-lg bg-brand-400 px-4 py-2 text-sm font-semibold text-black hover:bg-brand-300"
             >
               + Add product
             </Link>
@@ -82,7 +84,7 @@ function Stat({
   href?: string;
 }) {
   const inner = (
-    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-brand-300">
+    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-brand-400/40">
       <div className="text-sm text-white/50">{label}</div>
       <div className="mt-1 text-2xl font-bold text-white">{value}</div>
       {sub && <div className="text-xs text-white/40">{sub}</div>}

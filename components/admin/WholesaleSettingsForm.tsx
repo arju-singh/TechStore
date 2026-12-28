@@ -54,15 +54,15 @@ export default function WholesaleSettingsForm({
 
   return (
     <div className="space-y-5">
-      {error && <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
-      {msg && <div className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{msg}</div>}
+      {error && <div className="rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">{error}</div>}
+      {msg && <div className="rounded-lg bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">{msg}</div>}
 
       <label className="flex items-center gap-3">
         <input
           type="checkbox"
           checked={form.moduleEnabled}
           onChange={(e) => setForm((f) => ({ ...f, moduleEnabled: e.target.checked }))}
-          className="h-4 w-4 accent-brand-600"
+          className="h-4 w-4 accent-brand-400"
         />
         <span className="text-sm font-medium text-white/70">
           Wholesale module enabled (master switch)
@@ -91,7 +91,7 @@ export default function WholesaleSettingsForm({
       <button
         onClick={save}
         disabled={saving}
-        className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+        className="rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-60"
       >
         {saving ? "Saving…" : "Save settings"}
       </button>
@@ -118,7 +118,7 @@ function NumberField({
         type="number"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-40 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100"
+        className="mt-1 w-40 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20"
       />
     </label>
   );

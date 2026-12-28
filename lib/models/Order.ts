@@ -52,7 +52,7 @@ const OrderSchema = new Schema(
     total: { type: Number, required: true },
     paymentMethod: {
       type: String,
-      enum: ["cod", "razorpay", "credit", "quote"],
+      enum: ["cod", "razorpay", "stripe", "credit", "quote"],
       default: "cod",
     },
     status: {
@@ -87,6 +87,12 @@ const OrderSchema = new Schema(
     quoteNote: { type: String, default: "" },
   },
   { timestamps: true }
+);
+
+// One gateway payment can settle at most one order (blocks signature replay).
+OrderSchema.index(
+  { razorpayPaymentId: 1 },
+  { unique: true, partialFilterExpression: { razorpayPaymentId: { $gt: "" } } }
 );
 
 export const OrderModel = models.Order || model("Order", OrderSchema);

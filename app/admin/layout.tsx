@@ -26,7 +26,7 @@ export default async function AdminLayout({
         </p>
         <Link
           href="/"
-          className="mt-6 inline-block rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+          className="mt-6 inline-block rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300"
         >
           Back to store
         </Link>
@@ -47,7 +47,7 @@ export default async function AdminLayout({
           <AdminNav />
           <Link
             href="/"
-            className="mt-4 block text-sm font-medium text-brand-600 hover:underline"
+            className="mt-4 block text-sm font-medium text-brand-400 hover:underline"
           >
             ← Back to store
           </Link>

@@ -60,7 +60,7 @@ export default function WholesaleProductCard({ product }: { product: Product }) 
         <span className="text-sm font-semibold text-white">{formatINR(unit)}/u</span>
       </div>
       {belowMoq && (
-        <p className="mt-1 text-[11px] text-amber-600">Minimum order is {moq} units.</p>
+        <p className="mt-1 text-[11px] text-amber-300">Minimum order is {moq} units.</p>
       )}
 
       <button
@@ -70,7 +70,7 @@ export default function WholesaleProductCard({ product }: { product: Product }) 
           setTimeout(() => setAdded(false), 1500);
         }}
         disabled={belowMoq || product.stock <= 0}
-        className="mt-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+        className="mt-2 rounded-lg bg-brand-400 px-3 py-2 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-50"
       >
         {product.stock <= 0 ? "Out of stock" : added ? "Added ✓" : "Add to bulk cart"}
       </button>

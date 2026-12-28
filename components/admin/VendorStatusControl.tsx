@@ -58,7 +58,7 @@ export default function VendorStatusControl({
         <button
           onClick={() => update("suspended")}
           disabled={busy}
-          className="rounded-md border border-amber-300 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-50 disabled:opacity-50"
+          className="rounded-md border border-amber-400/30 px-2.5 py-1 text-xs font-medium text-amber-300 hover:bg-amber-400/10 disabled:opacity-50"
         >
           Suspend
         </button>
@@ -67,12 +67,12 @@ export default function VendorStatusControl({
         <button
           onClick={() => update("rejected")}
           disabled={busy}
-          className="rounded-md border border-white/10 px-2.5 py-1 text-xs font-medium text-white/70 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+          className="rounded-md border border-white/10 px-2.5 py-1 text-xs font-medium text-white/70 hover:bg-red-400/10 hover:text-red-400 disabled:opacity-50"
         >
           Reject
         </button>
       )}
-      {error && <span className="text-xs text-red-500">failed</span>}
+      {error && <span className="text-xs text-red-400">failed</span>}
     </div>
   );
 }

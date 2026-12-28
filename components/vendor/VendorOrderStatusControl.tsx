@@ -50,7 +50,7 @@ export default function VendorOrderStatusControl({
         value={value}
         onChange={onChange}
         disabled={busy}
-        className={`rounded-md border bg-white/5 px-2 py-1 text-xs font-medium capitalize text-white outline-none focus:ring-2 focus:ring-brand-100 ${
+        className={`rounded-md border bg-white/5 px-2 py-1 text-xs font-medium capitalize text-white outline-none focus:ring-2 focus:ring-brand-400/20 ${
           error ? "border-red-400" : "border-white/15"
         }`}
       >
@@ -65,7 +65,7 @@ export default function VendorOrderStatusControl({
           </option>
         ))}
       </select>
-      {error && <span className="text-xs text-red-500">failed</span>}
+      {error && <span className="text-xs text-red-400">failed</span>}
     </span>
   );
 }

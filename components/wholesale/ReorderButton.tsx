@@ -31,7 +31,7 @@ export default function ReorderButton({
     <button
       onClick={reorder}
       disabled={busy}
-      className="text-xs font-medium text-brand-600 hover:underline disabled:opacity-50"
+      className="text-xs font-medium text-brand-400 hover:underline disabled:opacity-50"
     >
       {busy ? "Adding…" : "Reorder"}
     </button>

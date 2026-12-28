@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -14,6 +15,7 @@ export default async function AdminWholesalerDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const { id } = await params;
   const w = await getWholesalerById(id);
   if (!w) notFound();
@@ -25,7 +27,7 @@ export default async function AdminWholesalerDetailPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/wholesalers" className="text-sm font-medium text-brand-600 hover:underline">
+        <Link href="/admin/wholesalers" className="text-sm font-medium text-brand-400 hover:underline">
           ← Wholesalers
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -40,7 +42,7 @@ export default async function AdminWholesalerDetailPage({
       </div>
 
       {w.rejectionReason && (
-        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">
           Last decision reason: {w.rejectionReason}
         </div>
       )}
@@ -111,7 +113,7 @@ export default async function AdminWholesalerDetailPage({
                   href={`/api/admin/wholesalers/${w.id}/documents/${d.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-medium text-brand-600 hover:underline"
+                  className="text-xs font-medium text-brand-400 hover:underline"
                 >
                   View
                 </a>

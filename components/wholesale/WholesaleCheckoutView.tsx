@@ -68,7 +68,7 @@ export default function WholesaleCheckoutView({
   return (
     <form onSubmit={placeOrder} className="grid gap-6 lg:grid-cols-[1fr_20rem]">
       <div className="space-y-5">
-        {error && <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+        {error && <div className="rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">{error}</div>}
 
         <fieldset className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
           <legend className="px-2 text-sm font-semibold text-white/70">Shipping address</legend>
@@ -86,11 +86,11 @@ export default function WholesaleCheckoutView({
         <fieldset className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
           <legend className="px-2 text-sm font-semibold text-white/70">Payment</legend>
           <label className="flex items-center gap-2 text-sm">
-            <input type="radio" checked={payment === "cod"} onChange={() => setPayment("cod")} className="accent-brand-600" />
+            <input type="radio" checked={payment === "cod"} onChange={() => setPayment("cod")} className="accent-brand-400" />
             Cash on delivery
           </label>
           <label className={`mt-2 flex items-center gap-2 text-sm ${hasCredit ? "" : "opacity-50"}`}>
-            <input type="radio" disabled={!hasCredit} checked={payment === "credit"} onChange={() => setPayment("credit")} className="accent-brand-600" />
+            <input type="radio" disabled={!hasCredit} checked={payment === "credit"} onChange={() => setPayment("credit")} className="accent-brand-400" />
             Net-{termsDays} credit
             {hasCredit ? (
               <span className="text-xs text-white/40">({formatINR(creditAvailable)} available)</span>
@@ -124,7 +124,7 @@ export default function WholesaleCheckoutView({
         <button
           type="submit"
           disabled={placing}
-          className="mt-4 w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+          className="mt-4 w-full rounded-lg bg-brand-400 px-4 py-2.5 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-60"
         >
           {placing ? "Placing…" : "Place wholesale order"}
         </button>
@@ -148,13 +148,13 @@ function Input({
     <label className="block">
       <span className="mb-1 block text-sm font-medium text-white/70">
         {label}
-        {required && <span className="text-red-500"> *</span>}
+        {required && <span className="text-red-400"> *</span>}
       </span>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100"
+        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20"
       />
     </label>
   );

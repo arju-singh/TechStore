@@ -10,11 +10,12 @@ export default async function Navbar() {
   const categories = await getCategories();
 
   return (
-    <header id="top" className="sticky top-0 z-40 border-b border-white/10 bg-[#0a0a0b]/80 backdrop-blur-xl">
+    <header id="top" className="sticky top-0 z-40 border-b border-white/10 bg-[#0a0a0b]/85 backdrop-blur-xl">
       {/* Main bar */}
       <div className="mx-auto flex max-w-[1500px] items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6">
-        <Link href="/" className="shrink-0 text-lg font-semibold tracking-tight text-white">
-          Tech<span className="text-brand-400">Store</span>
+        <Link href="/" aria-label="TechStore home" className="flex shrink-0 items-center gap-2 text-lg font-semibold tracking-tight text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-400 text-sm font-bold text-black">T</span>
+          <span className="hidden sm:inline">Tech<span className="text-brand-400">Store</span></span>
         </Link>
 
         <div className="flex-1">
@@ -70,7 +71,7 @@ export default async function Navbar() {
               href="/vendor/apply"
               className="hidden whitespace-nowrap rounded-full px-3 py-1 text-white/60 transition hover:text-white sm:block"
             >
-              Sell
+              Sell on TechStore
             </Link>
             <Link
               href="/become-a-wholesaler"

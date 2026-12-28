@@ -102,7 +102,7 @@ export default function ProductForm({
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">{error}</div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -121,7 +121,7 @@ export default function ProductForm({
           <select
             value={form.category}
             onChange={(e) => set("category", e.target.value)}
-            className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+            className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20"
           >
             {categories.map((c) => (
               <option key={c.slug} value={c.slug}>
@@ -152,7 +152,7 @@ export default function ProductForm({
             onChange={(e) => set("image", e.target.value)}
             required
             placeholder="https://… (or use Upload above)"
-            className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100"
+            className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20"
           />
           <span className="mt-1 block text-xs text-white/40">
             Upload to Cloudinary (optimized + CDN-delivered), or paste an image URL.
@@ -169,7 +169,7 @@ export default function ProductForm({
           value={form.description}
           onChange={(e) => set("description", e.target.value)}
           rows={3}
-          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100"
+          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20"
         />
       </label>
 
@@ -185,13 +185,13 @@ export default function ProductForm({
           onChange={(e) => set("specs", e.target.value)}
           rows={5}
           placeholder={"Display: 6.5\" AMOLED\nBattery: 5000mAh"}
-          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 font-mono text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100"
+          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 font-mono text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20"
         />
       </label>
 
       {/* Wholesale & bulk pricing */}
-      <fieldset className="rounded-xl border border-blue-200 bg-blue-50/40 p-4">
-        <legend className="px-2 text-sm font-semibold text-blue-800">
+      <fieldset className="rounded-xl border border-blue-400/30 bg-blue-400/10 p-4">
+        <legend className="px-2 text-sm font-semibold text-blue-300">
           Wholesale &amp; bulk pricing
         </legend>
 
@@ -209,7 +209,7 @@ export default function ProductForm({
             onChange={(e) => set("priceTiers", e.target.value)}
             rows={3}
             placeholder={"10: 599\n50: 499\n100: 429"}
-            className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5 font-mono text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5 font-mono text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
           />
         </label>
 
@@ -248,7 +248,7 @@ export default function ProductForm({
           type="checkbox"
           checked={form.featured}
           onChange={(e) => set("featured", e.target.checked)}
-          className="h-4 w-4 accent-brand-600"
+          className="h-4 w-4 accent-brand-400"
         />
         <span className="text-sm text-white/70">Feature on homepage</span>
       </label>
@@ -257,7 +257,7 @@ export default function ProductForm({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+          className="rounded-lg bg-brand-400 px-5 py-2.5 text-sm font-semibold text-black hover:bg-brand-300 disabled:opacity-60"
         >
           {saving ? "Saving…" : mode === "create" ? "Create product" : "Save changes"}
         </button>
@@ -303,7 +303,7 @@ function Text({
         placeholder={placeholder}
         disabled={disabled}
         step={type === "number" ? "any" : undefined}
-        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-100 disabled:bg-white/10 disabled:text-white/40"
+        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:bg-white/[0.02] focus:ring-2 focus:ring-brand-400/20 disabled:bg-white/10 disabled:text-white/40"
       />
       {hint && <span className="mt-1 block text-xs text-white/40">{hint}</span>}
     </label>

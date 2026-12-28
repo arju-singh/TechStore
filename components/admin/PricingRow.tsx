@@ -61,7 +61,7 @@ export default function PricingRow({ product }: { product: Product }) {
   }
 
   const inputCls =
-    "w-full rounded border border-white/10 px-2 py-1 text-sm outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100";
+    "w-full rounded border border-white/10 px-2 py-1 text-sm outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400/20";
 
   return (
     <tr className="align-top hover:bg-white/5">
@@ -112,7 +112,7 @@ export default function PricingRow({ product }: { product: Product }) {
               Auto
             </button>
           </div>
-          {state === "error" && msg && <span className="text-xs text-red-600">{msg}</span>}
+          {state === "error" && msg && <span className="text-xs text-red-400">{msg}</span>}
         </div>
       </td>
     </tr>

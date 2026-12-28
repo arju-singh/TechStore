@@ -91,9 +91,9 @@ export default function ProductPurchase({ product }: { product: Product }) {
           <span className="text-white/70">
             {unitSaving > 0 ? (
               <>
-                <span className="font-semibold text-emerald-700">{formatINR(unitPrice)}</span>
+                <span className="font-semibold text-emerald-300">{formatINR(unitPrice)}</span>
                 <span className="text-white/40"> /unit · </span>
-                <span className="text-emerald-700">save {formatINR(unitSaving)}/unit</span>
+                <span className="text-emerald-300">save {formatINR(unitSaving)}/unit</span>
               </>
             ) : (
               <>
@@ -107,7 +107,7 @@ export default function ProductPurchase({ product }: { product: Product }) {
       )}
 
       {moqWarning && (
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-700">
+        <p className="rounded-lg bg-amber-400/10 px-3 py-2 text-sm font-medium text-amber-300">
           {moqWarning}
         </p>
       )}
@@ -116,7 +116,7 @@ export default function ProductPurchase({ product }: { product: Product }) {
         <button
           onClick={handleAdd}
           disabled={blocked}
-          className={`btn-primary flex-1 ${added ? "!bg-green-500 !border-green-600" : ""}`}
+          className={`btn-primary flex-1 ${added ? "!bg-green-500 !border-green-400" : ""}`}
         >
           {added ? "Added to cart ✓" : maxAddable === 0 ? "Max in cart" : "Add to Cart"}
         </button>

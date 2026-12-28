@@ -25,7 +25,7 @@ export default async function VendorProductsPage() {
         </div>
         <Link
           href="/vendor/products/new"
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+          className="rounded-lg bg-brand-400 px-4 py-2 text-sm font-semibold text-black hover:bg-brand-300"
         >
           + Add product
         </Link>
@@ -36,7 +36,7 @@ export default async function VendorProductsPage() {
           <p className="text-sm text-white/50">You haven't listed any products yet.</p>
           <Link
             href="/vendor/products/new"
-            className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+            className="mt-4 inline-block rounded-lg bg-brand-400 px-4 py-2 text-sm font-semibold text-black hover:bg-brand-300"
           >
             List your first product
           </Link>
@@ -82,7 +82,7 @@ export default async function VendorProductsPage() {
                       <div className="flex items-center justify-end gap-3">
                         <Link
                           href={`/vendor/products/${p.slug}/edit`}
-                          className="text-xs font-medium text-brand-600 hover:underline"
+                          className="text-xs font-medium text-brand-400 hover:underline"
                         >
                           Edit
                         </Link>
@@ -106,8 +106,8 @@ export default async function VendorProductsPage() {
 
 function StockPill({ stock }: { stock: number }) {
   if (stock <= 0)
-    return <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-600">Out</span>;
+    return <span className="rounded-full bg-red-400/10 px-2 py-0.5 text-xs font-semibold text-red-400">Out</span>;
   if (stock <= 10)
-    return <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-600">{stock} left</span>;
+    return <span className="rounded-full bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{stock} left</span>;
   return <span className="text-white/70">{stock}</span>;
 }

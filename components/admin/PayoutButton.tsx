@@ -48,11 +48,11 @@ export default function PayoutButton({
       <button
         onClick={pay}
         disabled={busy}
-        className="rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+        className="rounded-md bg-brand-400 px-3 py-1.5 text-xs font-semibold text-black hover:bg-brand-300 disabled:opacity-60"
       >
         {busy ? "Recording…" : label}
       </button>
-      {error && <span className="text-xs text-red-500">{error}</span>}
+      {error && <span className="text-xs text-red-400">{error}</span>}
     </div>
   );
 }

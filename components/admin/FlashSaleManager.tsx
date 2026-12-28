@@ -315,8 +315,8 @@ export default function FlashSaleManager({
       {/* Storefront-fallback note */}
       {!anyActive && (
         <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-4 py-3 text-sm text-amber-200/90">
-          No sale is active right now, so the storefront shows the built-in demo sale
-          (&ldquo;Lightning Deals&rdquo;). Creating and enabling a sale here replaces it.
+          No sale is active right now, so the storefront shows regular prices.
+          Create and enable a sale here to run one.
         </div>
       )}
 

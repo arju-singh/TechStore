@@ -47,6 +47,12 @@ export async function PUT(
 
   const product = await updateProduct(slug, {
     ...result.product,
+    // Platform-owned fields are carried over from the existing listing, never
+    // taken from the vendor's request body.
+    featured: existing.featured,
+    rating: existing.rating,
+    numReviews: existing.numReviews,
+    wholesale: existing.wholesale,
     vendorSlug: ctx.vendor.slug,
     vendorName: ctx.vendor.name,
   });

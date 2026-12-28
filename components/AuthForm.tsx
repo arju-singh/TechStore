@@ -17,7 +17,10 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [submitting, setSubmitting] = useState(false);
 
   const isSignup = mode === "signup";
-  const redirectTo = params.get("redirect") || "/account";
+  // Only same-site paths: "/x" but never "//host", "/\\host", "javascript:" or a full URL.
+  const requested = params.get("redirect");
+  const redirectTo =
+    requested && /^\/(?![\/\\])/.test(requested) ? requested : "/account";
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -47,7 +50,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         </p>
 
         {error && (
-          <div className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mt-5 rounded-lg bg-red-400/10 px-4 py-3 text-sm text-red-400">
             {error}
           </div>
         )}
@@ -83,7 +86,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
+            className="w-full rounded-lg bg-brand-400 px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-brand-300 disabled:opacity-60"
           >
             {submitting
               ? "Please wait…"
@@ -97,7 +100,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {isSignup ? "Already have an account? " : "New to TechStore? "}
           <Link
             href={isSignup ? "/login" : "/signup"}
-            className="font-semibold text-brand-600 hover:underline"
+            className="font-semibold text-brand-400 hover:underline"
           >
             {isSignup ? "Log in" : "Create one"}
           </Link>
@@ -134,7 +137,7 @@ function Field({
         required
         autoComplete={autoComplete}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white/[0.03] focus:ring-2 focus:ring-brand-100"
+        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white/[0.03] focus:ring-2 focus:ring-brand-400/20"
       />
     </label>
   );

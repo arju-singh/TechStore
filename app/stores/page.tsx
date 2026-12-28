@@ -29,7 +29,7 @@ export default async function StoresDirectoryPage() {
         <p className="mt-1 text-sm text-white/50">
           {vendors.length} independent seller{vendors.length === 1 ? "" : "s"} on the
           marketplace.{" "}
-          <Link href="/vendor/apply" className="font-medium text-brand-600 hover:underline">
+          <Link href="/vendor/apply" className="font-medium text-brand-400 hover:underline">
             Sell on TechStore →
           </Link>
         </p>
@@ -38,7 +38,7 @@ export default async function StoresDirectoryPage() {
       {vendors.length === 0 ? (
         <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-12 text-center text-sm text-white/50">
           No stores yet. Be the first to{" "}
-          <Link href="/vendor/apply" className="font-medium text-brand-600 hover:underline">
+          <Link href="/vendor/apply" className="font-medium text-brand-400 hover:underline">
             open a store
           </Link>
           .
@@ -49,7 +49,7 @@ export default async function StoresDirectoryPage() {
             <Link
               key={v.id}
               href={`/store/${v.slug}`}
-              className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-brand-300 hover:shadow-soft"
+              className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-brand-400/40 hover:shadow-soft"
             >
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white/10">
                 {v.logo ? (

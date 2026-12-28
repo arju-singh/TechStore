@@ -35,6 +35,13 @@ export async function POST(request: Request) {
   try {
     const product = await createProduct({
       ...result.product,
+      // Platform-owned fields — a vendor can't feature their own listing, seed
+      // fake ratings, or set a flat wholesale price that sidesteps the admin cap
+      // (wholesale tiers go through the capped wholesale-tiers endpoint).
+      featured: false,
+      rating: 0,
+      numReviews: 0,
+      wholesale: undefined,
       vendorSlug: ctx.vendor.slug,
       vendorName: ctx.vendor.name,
     });

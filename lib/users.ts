@@ -121,10 +121,25 @@ export async function findUserByFirebaseUid(
  * The returned `id` is always our own id — the stable key the rest of the app
  * (orders, vendor, wholesaler) is keyed by. The Firebase uid is auth-only.
  */
+/** Thrown when an unverified Firebase identity tries to claim an existing account. */
+export class EmailNotVerifiedError extends Error {
+  constructor() {
+    super("Please verify your email address to sign in to this account.");
+    this.name = "EmailNotVerifiedError";
+  }
+}
+
 export async function linkOrCreateFirebaseUser(input: {
   uid: string;
   email: string;
   name?: string;
+  /**
+   * Whether Firebase has verified the caller owns `email`. Attaching a Firebase
+   * identity to an EXISTING account by email is only allowed when true —
+   * otherwise anyone could register that address in Firebase and take the
+   * account over. Defaults to false (deny).
+   */
+  emailVerified?: boolean;
 }): Promise<StoredUser> {
   const { uid } = input;
   const email = normalizeEmail(input.email);
@@ -136,6 +151,7 @@ export async function linkOrCreateFirebaseUser(input: {
   const byEmail = email ? await findUserByEmail(email) : null;
   if (byEmail) {
     if (byEmail.firebaseUid === uid) return byEmail;
+    if (!input.emailVerified) throw new EmailNotVerifiedError();
     if (!hasDatabase) {
       byEmail.firebaseUid = uid;
       memUsers.set(byEmail.email, byEmail);

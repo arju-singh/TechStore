@@ -34,6 +34,7 @@ export default function CloudinaryUpload({
       fd.append("api_key", sig.apiKey);
       fd.append("timestamp", String(sig.timestamp));
       fd.append("folder", sig.folder);
+      fd.append("allowed_formats", sig.allowedFormats);
       fd.append("signature", sig.signature);
 
       const upRes = await fetch(

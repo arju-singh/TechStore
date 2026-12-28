@@ -61,18 +61,27 @@ export function cloudinaryUrl(publicId: string, opts: TransformOptions = {}): st
  * `https://api.cloudinary.com/v1_1/<cloud>/image/upload`. Folder is fixed
  * server-side so a client can't write outside the allowed tree.
  */
+export const UPLOAD_ALLOWED_FORMATS = "jpg,jpeg,png,webp,avif";
+
 export function createUploadSignature(subfolder: string): {
   cloudName: string;
   apiKey: string;
   timestamp: number;
   folder: string;
+  allowedFormats: string;
   signature: string;
 } {
   if (!cloudinaryConfigured) throw new Error("Cloudinary is not configured.");
   const folder = `${CLOUDINARY_ROOT}/${subfolder}`.replace(/[^a-zA-Z0-9/_-]/g, "");
   const timestamp = Math.floor(Date.now() / 1000);
-  const signature = cloudinarySignature({ folder, timestamp }, API_SECRET);
-  return { cloudName: CLOUD_NAME, apiKey: API_KEY, timestamp, folder, signature };
+  // Signed, so the browser can't drop or change it: the signature is only good
+  // for these image formats, not arbitrary files.
+  const allowedFormats = UPLOAD_ALLOWED_FORMATS;
+  const signature = cloudinarySignature(
+    { allowed_formats: allowedFormats, folder, timestamp },
+    API_SECRET
+  );
+  return { cloudName: CLOUD_NAME, apiKey: API_KEY, timestamp, folder, allowedFormats, signature };
 }
 
 /**

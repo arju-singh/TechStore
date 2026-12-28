@@ -85,14 +85,15 @@ export async function getActiveFlashSale(): Promise<FlashSale | null> {
       })
         .sort({ endsAt: 1 })
         .lean();
-      if (doc) return toPlainSale(doc);
+      return doc ? toPlainSale(doc) : null;
     } catch {
-      // Fall through to the demo sale on any DB hiccup.
+      // A DB hiccup must never invent a discount: no sale rather than a fake one.
+      return null;
     }
   }
-  // Demo fallback (and the no-database path): a live sale so the storefront
-  // always showcases the feature out of the box. A real DB-configured sale
-  // takes precedence over this.
+  // Sample sale for the no-database path ONLY (local dev / e2e). With a real
+  // database the only sales are the ones an admin created — the sample sale is
+  // never applied to real prices or charged at checkout.
   const sale = memFlashSale();
   return isActive(sale) ? sale : null;
 }

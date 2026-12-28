@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import type { Metadata } from "next";
 import { getWholesaleSettings } from "@/lib/wholesaleSettings";
 import WholesaleSettingsForm from "@/components/admin/WholesaleSettingsForm";
@@ -5,6 +6,7 @@ import WholesaleSettingsForm from "@/components/admin/WholesaleSettingsForm";
 export const metadata: Metadata = { title: "Wholesale settings" };
 
 export default async function AdminWholesaleSettingsPage() {
+  await requireAdmin();
   const settings = await getWholesaleSettings();
 
   return (

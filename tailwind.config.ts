@@ -54,9 +54,18 @@ export default {
           soft: "#a1a1aa", // secondary text
         },
         cream: "#0a0a0b",
+        // Light "plate" tints that product photography sits on.
+        plate: {
+          paper: "#ece7dc",
+          sand: "#e6d9c6",
+          mist: "#d8e2e6",
+          sage: "#dde6cf",
+          lime: "#c9f27a",
+        },
       },
       fontFamily: {
         sans: [
+          "var(--font-geist)",
           "-apple-system",
           "BlinkMacSystemFont",
           "'SF Pro Text'",
@@ -67,7 +76,10 @@ export default {
           "Arial",
           "sans-serif",
         ],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
         display: [
+          "var(--font-display)",
+          "var(--font-geist)",
           "-apple-system",
           "BlinkMacSystemFont",
           "'SF Pro Display'",
@@ -100,10 +112,12 @@ export default {
           to: { opacity: "1", transform: "translateY(0)" },
         },
         "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
       },
       animation: {
         "fade-up": "fade-up 0.5s cubic-bezier(0.22,1,0.36,1) both",
         "fade-in": "fade-in 0.6s ease both",
+        marquee: "marquee 38s linear infinite",
       },
     },
   },

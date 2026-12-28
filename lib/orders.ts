@@ -180,21 +180,30 @@ export async function attachRazorpayOrder(
   return doc ? docToOrder(doc) : null;
 }
 
-/** Mark an order paid after a verified Razorpay payment. */
+/**
+ * Mark an order paid after a verified gateway payment. Atomic and one-way: only
+ * a `pending` order transitions, and one gateway payment id can settle at most
+ * one order (also enforced by a unique index). Returns null when not applied.
+ */
 export async function markOrderPaid(
   id: string,
   razorpayPaymentId: string
 ): Promise<Order | null> {
+  if (!razorpayPaymentId) return null;
   if (!hasDatabase) {
     const order = memOrders.find((o) => o.id === id);
-    if (!order) return null;
+    if (!order || order.status !== "pending") return null;
+    if (memOrders.some((o) => o.razorpayPaymentId === razorpayPaymentId)) return null;
     order.status = "paid";
     order.razorpayPaymentId = razorpayPaymentId;
     return order;
   }
   await connectToDatabase();
-  const doc = await OrderModel.findByIdAndUpdate(
-    id,
+  if (await OrderModel.exists({ razorpayPaymentId, _id: { $ne: id } }).catch(() => true)) {
+    return null;
+  }
+  const doc = await OrderModel.findOneAndUpdate(
+    { _id: id, status: "pending" },
     { status: "paid", razorpayPaymentId },
     { new: true }
   )

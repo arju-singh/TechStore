@@ -4,7 +4,7 @@ A modern e-commerce storefront built with **Next.js (App Router)**, **Tailwind C
 
 ## What's built so far
 
-- 🏠 **Home page** — hero banner, shop-by-category grid, top deals (by discount), and featured products
+- 🏠 **Home page** — an editorial "catalogue" landing page: display-type masthead with a pick-of-the-month plate, a promise ticker, a numbered departments index, the live flash sale (only when one is running), a shortlist bento, shop-by-budget and product rails
 - 🗂️ **Product listing** (`/products`) — category filter sidebar, keyword search, and sorting (price, rating, discount)
 - 🔎 **Instant search** — the navbar search is a full **autocomplete combobox**: a debounced `/api/search/suggestions` endpoint returns matching **products** (thumbnail + price), **categories** and **brands** as you type; the empty state shows **recent searches** (localStorage) and **trending** terms derived from the live catalog. Full **keyboard navigation** (↑/↓ to move, Enter to open the highlighted result or run the search, Esc to close) with ARIA `combobox`/`listbox` semantics, matched-substring highlighting, and a server-authoritative backend shared with the listing page (regex-escaped, works with or without a database)
 - 📄 **Product detail** (`/product/[slug]`) — image, INR pricing with MRP-vs-selling discount, stock, quantity selector, add-to-cart / buy-now, spec table, related products
@@ -27,7 +27,7 @@ A modern e-commerce storefront built with **Next.js (App Router)**, **Tailwind C
 - 🧪 **Test suite** — two layers:
   - **Vitest** unit/integration (`npm test`) covering the parts most expensive to get wrong: the **pricing/money engine** (retail vs. tiered vs. wholesale resolution, MOQ, cart totals, coupons clamped to subtotal, GST breakup — ~95% covered), input **validation** (email/password, GSTIN, monotonic volume tiers, address), the **rate limiter**, the **reviews** data layer (create/dedupe/summary/moderation), catalog **search suggestions** (incl. the API route handler), **flash-sale** pricing, and seed queries. 74 tests run hermetically in <0.5s against the no-database path; `npm run test:coverage` for a report.
   - **Playwright** end-to-end (`npm run test:e2e`) driving real user journeys in a headless browser — instant-search → product, add-to-cart & buy-now, signup/login, the full **write-a-review** flow, and the **flash-sale + recently-viewed** surfaces. Playwright builds and serves a **production** build with an **in-memory** data path (`MONGODB_URI=""`), so e2e is hermetic and never touches a real database. Run `npx playwright install chromium` once to fetch the browser.
-- ⚡ **Flash sales** — time-boxed deals with a **live countdown** (`/deals`, a homepage module, and a per-product banner). Each sale discounts its products by a percentage while active; the sale price is **server-authoritative** — applied on every customer surface (home, listing, product page) and **re-applied in the order pipeline**, so checkout charges the flash price and it can't be spoofed. DB-backed (`FlashSale` model) with a live demo sale as a seed fallback so the storefront always showcases it
+- ⚡ **Flash sales** — time-boxed deals with a **live countdown** (`/deals`, a homepage module, and a per-product banner). Each sale discounts its products by a percentage while active; the sale price is **server-authoritative** — applied on every customer surface (home, listing, product page) and **re-applied in the order pipeline**, so checkout charges the flash price and it can't be spoofed. DB-backed (`FlashSale` model). A sample sale exists **only** on the no-database path (local dev / e2e); with a real database the only sales are the ones an admin creates
 - 👁️ **Recently viewed** — a localStorage history of visited products, shown as a rail on the home and product pages (the current product is excluded). Stores only slugs and fetches **fresh** catalog data (`/api/products/by-slugs`), so prices/stock/flash-pricing are never stale
 - 💾 **Data layer** — Mongoose models + a **local seed fallback** so the store renders even with no database configured
 
@@ -41,15 +41,6 @@ npm run dev          # http://localhost:3000
 That's it — with no database configured, the store renders from the local sample catalog in `data/seed.ts`. **No MongoDB required to browse.**
 
 > Note: port 3000 may already be in use on your machine. Run on another port with `PORT=3100 npm run dev`.
-
-> **Location note:** this project was moved to `~/dev/techstore` (off the
-> iCloud-synced Desktop) because iCloud was corrupting Next's build output and
-> making `next build`/`next dev` extremely slow — after the move, a clean build
-> runs in ~10s and the server starts in <200ms. The build output still uses
-> `distDir: build.nosync/.next` (`next.config.mjs`); that's now optional since
-> the project is no longer synced, but it's harmless to keep. Don't move this
-> project back under `~/Desktop` or `~/Documents` if iCloud "Desktop &
-> Documents" sync is on.
 
 ## Database (MongoDB)
 
@@ -89,9 +80,8 @@ ADMIN_EMAILS=you@example.com,teammate@example.com
 > yet). After that, the account menu shows **Admin panel**.
 >
 > **Managing flash sales.** Admins create timed sales at **`/admin/flash-sales`**
-> (title, window, per-product discount %, enable / disable / delete). A saved,
-> active sale overrides the built-in demo sale on the storefront and is enforced
-> at checkout; delete or disable it and the storefront falls back to the demo.
+> (title, window, per-product discount %, enable / disable / delete). An active
+> sale is enforced at checkout; with none active the storefront shows regular prices.
 
 ## Multi-vendor marketplace
 
@@ -190,7 +180,8 @@ app/
   page.tsx                # home
   products/page.tsx       # listing: filter + search + sort
   product/[slug]/page.tsx # product detail
-  cart/page.tsx           # cart placeholder
+  cart/page.tsx           # cart
+  contact, privacy, terms, shipping-returns   # help & policy pages
   not-found.tsx           # 404
 app/api/auth/             # signup, login, logout, me route handlers
 components/                # Navbar, CartLink, AccountMenu, Footer, ProductCard, ProductPurchase, CartView, AuthForm, SearchBar, SortSelect, PriceTag, Stars
@@ -238,7 +229,3 @@ Building on this foundation, in rough order:
 
 **All roadmap items are complete.** 🎉
 
----
-
-Demo storefront — sample data only, not a real shop.
-# TechStore

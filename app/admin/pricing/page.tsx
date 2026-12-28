@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import type { Metadata } from "next";
 import { getProducts, hasBulkPricing } from "@/lib/products";
 import PricingRow from "@/components/admin/PricingRow";
@@ -5,6 +6,7 @@ import PricingRow from "@/components/admin/PricingRow";
 export const metadata: Metadata = { title: "Bulk pricing" };
 
 export default async function AdminPricingPage() {
+  await requireAdmin();
   const products = await getProducts({ sort: "featured" });
   const withBulk = products.filter(hasBulkPricing).length;
 
